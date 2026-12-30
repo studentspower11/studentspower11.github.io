@@ -1,109 +1,166 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Students Power</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kon Porikkha Dite Parbo?</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f4f7fb;color:#222}
-header{background:#0b4ea2;color:#fff;padding:18px;text-align:center}
-header h1{font-size:34px}
-nav{background:#083a7a;padding:12px;text-align:center}
-nav a{color:#fff;text-decoration:none;margin:0 12px;font-weight:bold}
-.hero{padding:45px 20px;text-align:center;background:#e3efff}
-.hero h2{font-size:30px;margin-bottom:10px}
-.btn{display:inline-block;background:#ff7a00;color:#fff;padding:12px 24px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:15px}
-section{max-width:1000px;margin:auto;padding:35px 20px}
-h2.title{text-align:center;margin-bottom:20px;color:#0b4ea2}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 8px #0002}
-.card h3{color:#0b4ea2;margin-bottom:8px}
-.tag{display:inline-block;background:#e3efff;padding:4px 10px;border-radius:15px;font-size:13px;margin:6px 0}
-.box{background:#fff;padding:22px;border-radius:12px;box-shadow:0 2px 8px #0002}
-label{font-weight:bold;display:block;margin-top:14px}
-input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #bbb;border-radius:8px}
-button{width:100%;padding:13px;margin-top:18px;background:#0b4ea2;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
-#result{margin-top:18px;background:#eaffea;padding:15px;border-radius:8px;display:none}
-footer{background:#083a7a;color:#fff;text-align:center;padding:20px}
+*{box-sizing:border-box}
+body{font-family:sans-serif;margin:0;background:#111;color:#fff;font-size:16px}
+.top{background:#1a1a1a;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top b{font-size:18px}
+.latest{background:#ff9800;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;font-size:15px}
+.wrap{max-width:700px;margin:auto;padding:16px}
+h2{color:#00d5e8}
+label{display:block;margin-top:16px}
+input,select{width:100%;font-size:16px;padding:12px;margin-top:6px;border-radius:8px;border:1px solid #555}
+.check input,.radio input{width:auto}
+.radio label{display:inline-block;margin-right:20px}
+.go{width:100%;background:#00d5e8;border:0;padding:14px;border-radius:8px;font-size:17px;font-weight:bold;margin-top:22px}
+#result{margin-top:24px;line-height:1.5}
+.green{color:#00e676;font-weight:bold}
+.red{color:#ff5252;font-weight:bold}
+.card{background:#1c1c1c;padding:12px;border-radius:8px;margin:10px 0}
+small{color:#ccc}
 </style>
 </head>
 <body>
-<header><h1>Students Power</h1><p>Scholarship, Job & Eligibility Information</p></header>
-<nav><a href="#home">Home</a><a href="#check">Eligibility</a><a href="#list">Scholarship / Job</a><a href="#contact">Contact</a></nav>
-
-<div class="hero" id="home">
-<h2>Find What You Are Eligible For</h2>
-<p>Check scholarship and job eligibility in 1 minute. Free for all students.</p>
-<a class="btn" href="#check">Check Eligibility</a>
+<div class="top"><b>Kon Porikkha Dite Parbo?</b><button class="latest" onclick="showLatest()">🆕 Latest Form</button></div>
+<div class="wrap">
+<h2>Tomar tottho dao</h2>
+<label>Boyos (bochhor):</label><input type="number" id="age" value="19">
+<label>Shikkhagoto joggota:</label>
+<select id="qual"><option value="1">10th Pass</option><option value="2" selected>12th Pass</option><option value="3">Graduate</option></select>
+<label>Bibhag:</label>
+<select id="stream"><option value="na">N/A (10th pass)</option><option value="science" selected>Science</option><option value="arts">Arts</option><option value="commerce">Commerce</option></select>
+<label class="check"><input type="checkbox" id="subject" checked> 10th e Maths + Science chhilo</label>
+<label>Shotkora nombor (%):</label><input type="number" id="pct" value="65">
+<label>Chhele / Meye:</label>
+<div class="radio"><label><input type="radio" name="gender" value="male" checked> Chhele</label><label><input type="radio" name="gender" value="female"> Meye</label></div>
+<label>Category:</label>
+<select id="cat"><option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option></select>
+<label>Uchhota (cm):</label><input type="number" id="height" value="168">
+<label class="check"><input type="checkbox" id="glasses"> Chokhe choshma / power achhe</label>
+<button class="go" onclick="check()">🔍 Kon porikkha dite parbo?</button>
+<div id="result"><p>Tottho diye button ta chap dao.<br><br>10th pass hole bibhag e 'N/A (10th pass)' choose koro.<br>12th pass hole Science / Arts / Commerce choose koro.</p></div>
 </div>
-
-<section>
-<h2 class="title">Our Services</h2>
-<div class="cards">
-<div class="card"><h3>🎓 Scholarship</h3><p>State and Central Government scholarship updates.</p></div>
-<div class="card"><h3>💼 Govt Job</h3><p>Latest government job and exam notifications.</p></div>
-<div class="card"><h3>✅ Eligibility Check</h3><p>Know instantly which scheme you can apply for.</p></div>
-<div class="card"><h3>📢 Notice</h3><p>Admission, exam and result updates.</p></div>
-</div>
-</section>
-
-<section id="check">
-<h2 class="title">Eligibility Checker</h2>
-<div class="box">
-<label>Your Age</label><input type="number" id="age" placeholder="Example: 18">
-<label>Education</label>
-<select id="edu"><option value="8">Class 8 Pass</option><option value="10">Madhyamik (10)</option><option value="12">HS (12)</option><option value="grad">Graduate</option></select>
-<label>Category</label>
-<select id="cat"><option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>Minority</option></select>
-<label>Family Yearly Income (Rs)</label><input type="number" id="income" placeholder="Example: 100000">
-<button onclick="check()">Check Now</button>
-<div id="result"></div>
-</div>
-</section>
-
-<section id="list">
-<h2 class="title">Scholarship / Job List</h2>
-<input type="text" id="search" placeholder="Search here..." onkeyup="searchList()">
-<br><br>
-<div class="cards" id="cards">
-<div class="card item"><h3>Aikyashree Scholarship</h3><span class="tag">Scholarship</span><p>For Minority students of West Bengal.</p></div>
-<div class="card item"><h3>Oasis Scholarship</h3><span class="tag">Scholarship</span><p>For SC, ST and OBC students.</p></div>
-<div class="card item"><h3>SVMCM Scholarship</h3><span class="tag">Scholarship</span><p>Swami Vivekananda Merit Cum Means Scholarship.</p></div>
-<div class="card item"><h3>WB Police Constable</h3><span class="tag">Govt Job</span><p>Madhyamik pass candidates can apply.</p></div>
-<div class="card item"><h3>SSC GD Constable</h3><span class="tag">Govt Job</span><p>Madhyamik pass, age 18 to 23 years.</p></div>
-<div class="card item"><h3>Kanyashree</h3><span class="tag">Scheme</span><p>For girl students of West Bengal.</p></div>
-</div>
-</section>
-
-<section id="contact">
-<h2 class="title">Contact Us</h2>
-<div class="box" style="text-align:center">
-<p>For any help, message us on WhatsApp.</p>
-<a class="btn" href="https://wa.me/">WhatsApp Us</a>
-</div>
-</section>
-
-<footer><p>© 2026 Students Power | Made for Students</p></footer>
-
 <script>
-function check(){
-let age=+document.getElementById('age').value;
-let edu=document.getElementById('edu').value;
-let cat=document.getElementById('cat').value;
-let income=+document.getElementById('income').value;
-let list=[];
-if(cat=='Minority')list.push('Aikyashree Scholarship');
-if(cat=='SC'||cat=='ST'||cat=='OBC')list.push('Oasis Scholarship');
-if(income>0&&income<=250000)list.push('SVMCM Scholarship');
-if(age>=18&&age<=23&&(edu=='10'||edu=='12'||edu=='grad'))list.push('SSC GD Constable');
-if(age>=18&&age<=30&&(edu=='10'||edu=='12'||edu=='grad'))list.push('WB Police Constable');
-let r=document.getElementById('result');r.style.display='block';
-r.innerHTML=list.length?'<b>You are eligible for:</b><br><br>✅ '+list.join('<br>✅ '):'No match found. Please check your details.';
+// name, qual, stream, pct, minAge, maxAge, gender, heightM, heightF, glassesOk, relax
+var EXAMS=[
+["Navy Agniveer SSR",2,"science",50,17.5,21,"any",157,152,0,0],
+["Navy Agniveer MR",1,"any",50,17.5,21,"any",157,152,0,0],
+["Army Agniveer GD",1,"any",45,17.5,21,"any",170,162,0,0],
+["Army Agniveer Technical",2,"science",50,17.5,21,"male",170,162,0,0],
+["Army Agniveer Clerk",2,"any",60,17.5,21,"male",162,162,1,0],
+["Air Force Agniveer Science",2,"science",50,17.5,21,"any",152,152,0,0],
+["Air Force Agniveer Non-Science",2,"any",50,17.5,21,"any",152,152,0,0],
+["NDA",2,"any",0,16.5,19.5,"any",157,152,0,0],
+["CDS",3,"any",0,19,25,"any",157,152,0,0],
+["AFCAT",3,"any",60,20,24,"any",162,152,0,0],
+["SSC GD Constable",1,"any",0,18,23,"any",170,157,0,1],
+["SSC MTS",1,"any",0,18,25,"any",0,0,1,1],
+["SSC CHSL (12th)",2,"any",0,18,27,"any",0,0,1,1],
+["SSC CGL (Graduate)",3,"any",0,18,32,"any",0,0,1,1],
+["SSC Stenographer",2,"any",0,18,27,"any",0,0,1,1],
+["SSC JE (Diploma/B.Tech)",3,"science",0,18,30,"any",0,0,1,1],
+["Railway Group D",1,"any",0,18,33,"any",0,0,1,1],
+["Railway NTPC Undergraduate",2,"any",50,18,30,"any",0,0,1,1],
+["Railway NTPC Graduate",3,"any",0,18,33,"any",0,0,1,1],
+["Railway ALP",1,"science",0,18,30,"any",0,0,0,1],
+["Railway Technician",1,"science",0,18,33,"any",0,0,1,1],
+["WB Police Constable",1,"any",0,18,30,"any",167,160,1,1],
+["WB Police SI",3,"any",0,20,30,"any",167,160,1,1],
+["Kolkata Police Constable",1,"any",0,18,30,"any",167,160,1,1],
+["WBPSC Clerkship",1,"any",0,18,40,"any",0,0,1,1],
+["WBPSC Miscellaneous",3,"any",0,20,39,"any",0,0,1,1],
+["WBCS",3,"any",0,21,36,"any",0,0,1,1],
+["IBPS Clerk (Bank)",3,"any",0,20,28,"any",0,0,1,1],
+["IBPS PO (Bank)",3,"any",0,20,30,"any",0,0,1,1],
+["SBI Clerk",3,"any",0,20,28,"any",0,0,1,1],
+["SBI PO",3,"any",0,21,30,"any",0,0,1,1],
+["RRB Clerk (Gramin Bank)",3,"any",0,20,28,"any",0,0,1,1],
+["UPSC Civil Services (IAS/IPS)",3,"any",0,21,32,"any",0,0,1,1],
+["WB Primary TET",2,"any",50,18,40,"any",0,0,1,1],
+["CTET",2,"any",50,18,60,"any",0,0,1,1],
+["India Post GDS",1,"any",0,18,40,"any",0,0,1,1],
+["SSC Selection Post",1,"any",0,18,30,"any",0,0,1,1],
+["WBJEE (Engineering)",2,"science",45,17,60,"any",0,0,1,1],
+["JEE Main",2,"science",0,16,60,"any",0,0,1,1],
+["JEE Advanced (IIT)",2,"science",75,16,25,"any",0,0,1,1],
+["NEET UG (MBBS/BDS)",2,"science",50,17,60,"any",0,0,1,1],
+["JENPAS UG (Nursing/Paramedical)",2,"science",45,17,35,"any",0,0,1,1],
+["JENPAS PG",3,"science",50,21,45,"any",0,0,1,1],
+["ANM Nursing (WB)",2,"any",40,17,35,"female",0,0,1,1],
+["GNM Nursing (WB)",2,"any",40,17,35,"any",0,0,1,1],
+["B.Sc Nursing (WB, JENPAS diye)",2,"science",45,17,35,"any",0,0,1,1],
+["AIIMS B.Sc Nursing",2,"science",55,17,25,"any",0,0,1,1],
+["Military Nursing Service (MNS)",2,"science",50,17,25,"female",0,152,1,0],
+["Post Basic B.Sc Nursing",3,"any",0,20,50,"any",0,0,1,1],
+["M.Sc Nursing",3,"science",55,22,50,"any",0,0,1,1],
+["WB ANM/GNM Entrance",2,"any",40,17,35,"any",0,0,1,1],
+["Paramedical (DMLT / Radiology / OT)",2,"science",45,17,35,"any",0,0,1,1],
+["Pharmacy (D.Pharm / B.Pharm, WBJEE)",2,"science",45,17,35,"any",0,0,1,1],
+["Agriculture (ICAR / WB)",2,"science",50,16,25,"any",0,0,1,1],
+["Veterinary (NEET diye)",2,"science",50,17,25,"any",0,0,1,1],
+["CUET UG (Central University)",2,"any",0,16,60,"any",0,0,1,1],
+["CLAT (Law)",2,"any",45,17,60,"any",0,0,1,1],
+["NIFT / NID (Design)",2,"any",0,16,24,"any",0,0,1,1],
+["Hotel Management (NCHMCT)",2,"any",0,17,25,"any",0,0,1,1]
+];
+var FORMS={
+"JEE Main":["Session 2 form asche","2027-01-05","2027-02-03","jeemain.nta.nic.in"],
+"Railway Group D":["Form ashar kotha (tentative)","2027-01-05","2027-02-03","rrbapply.gov.in"],
+"Navy Agniveer SSR":["Official site e check koro","","","joinindiannavy.gov.in"],
+"Navy Agniveer MR":["Official site e check koro","","","joinindiannavy.gov.in"],
+"WBJEE (Engineering)":["Notification er opekkha","","","wbjeeb.nic.in"],
+"JENPAS UG (Nursing/Paramedical)":["Notification er opekkha","","","wbjeeb.nic.in"],
+"NEET UG (MBBS/BDS)":["Form February te ashar kotha","","","neet.nta.nic.in"],
+"SSC GD Constable":["Notification er opekkha","","","ssc.gov.in"],
+"WB Police Constable":["Notification er opekkha","","","prb.wb.gov.in"],
+"Army Agniveer GD":["Notification er opekkha","","","joinindianarmy.nic.in"],
+"Air Force Agniveer Science":["Notification er opekkha","","","agniveervayu.cdac.in"]
+};
+function showLatest(){
+ var h='<h3 class="green">🆕 LATEST FORM GULO:</h3>';
+ for(var n in FORMS){var f=FORMS[n];h+='<div class="card"><span class="green">📝 '+n+'</span><br>'+f[0]+(f[1]?'<br>Form: '+f[1]+' theke '+f[2]+' porjonto':'')+'<br>Website: '+f[3]+'</div>';}
+ h+='<p>⚠ Date bodlate pare, form bhorar age official website e dekhe nebe.</p>';
+ document.getElementById("result").innerHTML=h;
+ window.scrollTo(0,document.body.scrollHeight);
 }
-function searchList(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.item').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none'});
+function check(){
+ var age=parseFloat(document.getElementById("age").value);
+ var pct=parseFloat(document.getElementById("pct").value)||0;
+ var height=parseFloat(document.getElementById("height").value)||0;
+ var qual=Number(document.getElementById("qual").value);
+ var stream=document.getElementById("stream").value;
+ var hasScience=stream=="science"||(qual==1&&document.getElementById("subject").checked);
+ var gender=document.querySelector('input[name="gender"]:checked').value;
+ var relax={"General":0,"OBC":3,"SC":5,"ST":5,"EWS":0}[document.getElementById("cat").value];
+ var glasses=document.getElementById("glasses").checked;
+ var qn={1:"10th",2:"12th",3:"Graduate"};
+ if(!age){alert("Boyos lekho");return;}
+ var ok=[],no=[];
+ EXAMS.forEach(function(e){
+  var r=[];
+  if(qual<e[1])r.push(qn[e[1]]+" pass lagbe");
+  if(e[2]=="science"&&!hasScience)r.push(qual>1?"Science bibhag lagbe":"10th e Maths + Science lagbe");
+  if(pct<e[3])r.push("Kom pokkhe "+e[3]+"% nombor lagbe, tomar "+pct+"%");
+  var maxAge=e[5]+(e[10]?relax:0);
+  if(age<e[4])r.push("Boyos kom pokkhe "+e[4]+" lagbe");
+  if(age>maxAge)r.push("Boyos sorbochcho "+maxAge+" porjonto, tomar "+age);
+  if(e[6]!="any"&&e[6]!=gender)r.push(e[6]=="male"?"Sudhu chheleder jonno":"Sudhu meyeder jonno");
+  var needH=gender=="male"?e[7]:e[8];
+  if(needH&&height&&height<needH)r.push("Uchhota kom pokkhe "+needH+" cm lagbe, tomar "+height+" cm");
+  if(glasses&&!e[9])r.push("Chokher power beshi hole medical e atkate pare");
+  if(r.length)no.push([e[0],r]);else ok.push(e[0]);
+ });
+ var h='<h3 class="green">✅ Tumi '+ok.length+'ti porikkhar jonno ELIGIBLE:</h3>';
+ ok.forEach(function(n){h+='<div class="card"><span class="green">✔ '+n+'</span>';var f=FORMS[n];if(f)h+='<br><small>📝 '+f[0]+(f[2]?' | Last date: '+f[2]:'')+' | '+f[3]+'</small>';h+='</div>';});
+ h+='<h3 class="red">❌ '+no.length+'ti porikkhay ekhon parbe na:</h3>';
+ no.forEach(function(x){h+='<div class="card"><span class="red">✘ '+x[0]+'</span><br><small>Karon: '+x[1].join("<br>Karon: ")+'</small></div>';});
+ h+='<p>⚠ Eta prathomik dharona. Form bhorar age official notification dekhe nebe.</p>';
+ document.getElementById("result").innerHTML=h;
+ document.getElementById("result").scrollIntoView();
 }
 </script>
 </body>
