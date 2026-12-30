@@ -1,1 +1,110 @@
-<h1>Students Power</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Students Power</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f7fb;color:#222}
+header{background:#0b4ea2;color:#fff;padding:18px;text-align:center}
+header h1{font-size:34px}
+nav{background:#083a7a;padding:12px;text-align:center}
+nav a{color:#fff;text-decoration:none;margin:0 12px;font-weight:bold}
+.hero{padding:45px 20px;text-align:center;background:#e3efff}
+.hero h2{font-size:30px;margin-bottom:10px}
+.btn{display:inline-block;background:#ff7a00;color:#fff;padding:12px 24px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:15px}
+section{max-width:1000px;margin:auto;padding:35px 20px}
+h2.title{text-align:center;margin-bottom:20px;color:#0b4ea2}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 8px #0002}
+.card h3{color:#0b4ea2;margin-bottom:8px}
+.tag{display:inline-block;background:#e3efff;padding:4px 10px;border-radius:15px;font-size:13px;margin:6px 0}
+.box{background:#fff;padding:22px;border-radius:12px;box-shadow:0 2px 8px #0002}
+label{font-weight:bold;display:block;margin-top:14px}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #bbb;border-radius:8px}
+button{width:100%;padding:13px;margin-top:18px;background:#0b4ea2;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+#result{margin-top:18px;background:#eaffea;padding:15px;border-radius:8px;display:none}
+footer{background:#083a7a;color:#fff;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header><h1>Students Power</h1><p>Scholarship, Job & Eligibility Information</p></header>
+<nav><a href="#home">Home</a><a href="#check">Eligibility</a><a href="#list">Scholarship / Job</a><a href="#contact">Contact</a></nav>
+
+<div class="hero" id="home">
+<h2>Find What You Are Eligible For</h2>
+<p>Check scholarship and job eligibility in 1 minute. Free for all students.</p>
+<a class="btn" href="#check">Check Eligibility</a>
+</div>
+
+<section>
+<h2 class="title">Our Services</h2>
+<div class="cards">
+<div class="card"><h3>🎓 Scholarship</h3><p>State and Central Government scholarship updates.</p></div>
+<div class="card"><h3>💼 Govt Job</h3><p>Latest government job and exam notifications.</p></div>
+<div class="card"><h3>✅ Eligibility Check</h3><p>Know instantly which scheme you can apply for.</p></div>
+<div class="card"><h3>📢 Notice</h3><p>Admission, exam and result updates.</p></div>
+</div>
+</section>
+
+<section id="check">
+<h2 class="title">Eligibility Checker</h2>
+<div class="box">
+<label>Your Age</label><input type="number" id="age" placeholder="Example: 18">
+<label>Education</label>
+<select id="edu"><option value="8">Class 8 Pass</option><option value="10">Madhyamik (10)</option><option value="12">HS (12)</option><option value="grad">Graduate</option></select>
+<label>Category</label>
+<select id="cat"><option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>Minority</option></select>
+<label>Family Yearly Income (Rs)</label><input type="number" id="income" placeholder="Example: 100000">
+<button onclick="check()">Check Now</button>
+<div id="result"></div>
+</div>
+</section>
+
+<section id="list">
+<h2 class="title">Scholarship / Job List</h2>
+<input type="text" id="search" placeholder="Search here..." onkeyup="searchList()">
+<br><br>
+<div class="cards" id="cards">
+<div class="card item"><h3>Aikyashree Scholarship</h3><span class="tag">Scholarship</span><p>For Minority students of West Bengal.</p></div>
+<div class="card item"><h3>Oasis Scholarship</h3><span class="tag">Scholarship</span><p>For SC, ST and OBC students.</p></div>
+<div class="card item"><h3>SVMCM Scholarship</h3><span class="tag">Scholarship</span><p>Swami Vivekananda Merit Cum Means Scholarship.</p></div>
+<div class="card item"><h3>WB Police Constable</h3><span class="tag">Govt Job</span><p>Madhyamik pass candidates can apply.</p></div>
+<div class="card item"><h3>SSC GD Constable</h3><span class="tag">Govt Job</span><p>Madhyamik pass, age 18 to 23 years.</p></div>
+<div class="card item"><h3>Kanyashree</h3><span class="tag">Scheme</span><p>For girl students of West Bengal.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="title">Contact Us</h2>
+<div class="box" style="text-align:center">
+<p>For any help, message us on WhatsApp.</p>
+<a class="btn" href="https://wa.me/">WhatsApp Us</a>
+</div>
+</section>
+
+<footer><p>© 2026 Students Power | Made for Students</p></footer>
+
+<script>
+function check(){
+let age=+document.getElementById('age').value;
+let edu=document.getElementById('edu').value;
+let cat=document.getElementById('cat').value;
+let income=+document.getElementById('income').value;
+let list=[];
+if(cat=='Minority')list.push('Aikyashree Scholarship');
+if(cat=='SC'||cat=='ST'||cat=='OBC')list.push('Oasis Scholarship');
+if(income>0&&income<=250000)list.push('SVMCM Scholarship');
+if(age>=18&&age<=23&&(edu=='10'||edu=='12'||edu=='grad'))list.push('SSC GD Constable');
+if(age>=18&&age<=30&&(edu=='10'||edu=='12'||edu=='grad'))list.push('WB Police Constable');
+let r=document.getElementById('result');r.style.display='block';
+r.innerHTML=list.length?'<b>You are eligible for:</b><br><br>✅ '+list.join('<br>✅ '):'No match found. Please check your details.';
+}
+function searchList(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.item').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none'});
+}
+</script>
+</body>
+</html>
