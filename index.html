@@ -30,13 +30,22 @@ small{color:#ccc}
 <option>11 Appearing</option><option>10th Pass</option>
 <option>12 Appearing</option><option selected>12th Pass</option><option>Graduate</option>
 </select>
+<label>Graduate hole kon year e porcho:</label>
+<select id="gradYear">
+<option>Graduate noi</option><option>1st year</option><option>2nd year</option>
+<option>3rd year</option><option>4th year</option><option>Pass korechi</option>
+</select>
 <label>Bibhag:</label>
 <select id="stream">
 <option>N/A (10th pass)</option><option selected>Science</option><option>Arts</option><option>Commerce</option>
 </select>
 <label><input id="subject" type="checkbox" checked style="width:auto"> 10th e Maths + Science chhilo</label>
-<label>Shotkora nombor (%):</label>
-<input id="pct" type="number" value="65">
+<label>Class 10 e koto % peyechho:</label>
+<input id="pct10" type="number" value="65">
+<label>Class 12 e koto % peyechho:</label>
+<input id="pct12" type="number" value="65">
+<label>Graduation e koto % (na thakle 0):</label>
+<input id="pctGrad" type="number" value="0">
 <label>Chhele / Meye:</label>
 <select id="gender"><option value="male">Chhele</option><option value="female">Meye</option></select>
 <label>Category:</label>
@@ -51,7 +60,6 @@ small{color:#ccc}
 <div id="result"></div>
 
 <script>
-// [naam, qual, stream, pct, boyosMin, boyosMax, gender, uchhotaChhele, uchhotaMeye, choshma, relax]
 const EXAMS=[
 ["Navy Agniveer SSR",2,"science",50,17.5,21,"any",157,152,0,0],
 ["Navy Agniveer MR",1,"any",50,17.5,21,"any",157,152,0,0],
@@ -153,10 +161,15 @@ function showLatest(){
 }
 function check(){
  const age=+document.getElementById("age").value;
- const qual=QUAL[document.getElementById("qual").value];
+ let qual=QUAL[document.getElementById("qual").value];
+ const gradYear=document.getElementById("gradYear").value;
+ if(qual===3&&(gradYear==="1st year"||gradYear==="2nd year"))qual=2;
+ else if(qual===3&&(gradYear==="3rd year"||gradYear==="4th year"))qual=2.5;
  const stream=document.getElementById("stream").value.toLowerCase();
  const hasScience=stream==="science"||(qual===1&&document.getElementById("subject").checked);
- const pct=+document.getElementById("pct").value||0;
+ const pct10=+document.getElementById("pct10").value||0;
+ const pct12=+document.getElementById("pct12").value||0;
+ const pctGrad=+document.getElementById("pctGrad").value||0;
  const gender=document.getElementById("gender").value;
  const height=+document.getElementById("height").value||0;
  const power=Math.max(Math.abs(+document.getElementById("rightEye").value||0),Math.abs(+document.getElementById("leftEye").value||0));
@@ -165,9 +178,17 @@ function check(){
  for(const e of EXAMS){
   const [naam,eq,es,epct,amin,amax,eg,hm,hf,glasses,rel]=e;
   let r=[];
-  if(qual<eq&&!(qual===1.5&&APPEARING.has(naam)))r.push(QNAME[eq]+" pass lagbe");
+  if(qual<eq&&!(qual===1.5&&APPEARING.has(naam))&&!(qual===2.5&&eq===3)){
+   if(qual===2&&(gradYear==="1st year"||gradYear==="2nd year")&&eq===3)
+    r.push(`Graduate er porikkha, tumi ekhon ${gradYear} e, final year e form bhorte parbe`);
+   else r.push(QNAME[eq]+" pass lagbe");
+  }
   if(es==="science"&&!hasScience)r.push(qual>1?"Science bibhag lagbe":"10th e Maths + Science lagbe");
-  if(pct<epct)r.push(`Kom pokkhe ${epct}% lagbe, tomar ${pct}%`);
+  let pct,className;
+  if(eq===1){pct=pct10;className="Class 10";}
+  else if(eq===2){pct=pct12;className="Class 12";}
+  else{pct=pctGrad;className="Graduation";}
+  if(pct<epct&&!(qual===2.5&&pct===0))r.push(`${className} e kom pokkhe ${epct}% lagbe, tomar ${pct}%`);
   const maxAge=amax+(rel?relax:0);
   if(age<amin)r.push(`Boyos kom pokkhe ${amin} lagbe`);
   if(age>maxAge)r.push(`Boyos sorbochcho ${maxAge}, tomar ${age}`);
@@ -179,7 +200,9 @@ function check(){
   if(power>limit)r.push(`Chokher power ${limit} er beshi hole medical e atkabe, tomar ${power}`);
   (r.length?no:ok).push([naam,r]);
  }
- let h=`<h2 class="green">✅ Tumi ${ok.length}ti porikkhay ELIGIBLE</h2>`;
+ let h="";
+ if(qual===2.5)h+=`<h3 class="green">🎓 Tumi ${gradYear} e porcho, final year hisebe form bhorte parbe.</h3>`;
+ h+=`<h2 class="green">✅ Tumi ${ok.length}ti porikkhay ELIGIBLE</h2>`;
  for(const [naam] of ok){
   h+=`<div class="card"><b class="green">✔ ${naam}</b><br>📚 Kivabe preparation nebe:<br>`;
   for(const line of prep(naam))h+=`• ${line}<br>`;
