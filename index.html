@@ -12,6 +12,7 @@ input,select{width:100%;padding:12px;font-size:16px;border-radius:8px;border:0;b
 button{width:100%;padding:14px;font-size:17px;font-weight:bold;border:0;border-radius:10px;margin-top:16px;cursor:pointer}
 .check{background:#00d5e8;color:#000}
 .latest{background:#ff9800;color:#000}
+.search{background:#00c853;color:#fff}
 .download{display:block;text-align:center;background:#00c853;color:#fff;text-decoration:none;padding:14px;font-size:17px;font-weight:bold;border-radius:10px;margin-top:16px}
 .card{background:#1c1c1c;border-radius:10px;padding:12px;margin:10px 0}
 .green{color:#00e676}.red{color:#ff5252}
@@ -22,6 +23,11 @@ small{color:#ccc}
 <h1>Kon Porikkha Dite Parbo?</h1>
 <a class="download" href="https://github.com/studentspower11/studentspower11.github.io/releases">📥 App Download Koro</a>
 <button class="latest" onclick="showLatest()">🆕 Latest Form</button>
+
+<label>🔎 Kon porikkhar bishoye jante chao?</label>
+<input id="searchExam" list="examList" placeholder="Jemon: SSC GD, NEET, WBJEE">
+<datalist id="examList"></datalist>
+<button class="search" onclick="searchExam()">📖 Bistarito Dekho</button>
 
 <label>Boyos (bochhor):</label>
 <input id="age" type="number" step="0.5" value="19">
@@ -77,31 +83,68 @@ const EXAMS=[
 ["SSC CGL (Graduate)",3,"any",0,18,32,"any",0,0,1,1],
 ["SSC Stenographer",2,"any",0,18,27,"any",0,0,1,1],
 ["SSC JE (Diploma/B.Tech)",3,"science",0,18,30,"any",0,0,1,1],
+["SSC Selection Post",1,"any",0,18,30,"any",0,0,1,1],
+["SSC CPO (Delhi Police SI)",3,"any",0,20,25,"any",170,157,0,1],
+["SSC JHT (Hindi Translator)",3,"any",0,18,30,"any",0,0,1,1],
+["Delhi Police Constable",2,"any",0,18,25,"any",170,157,0,1],
+["BSF Constable",1,"any",0,18,23,"any",170,157,0,1],
+["CISF Constable",1,"any",0,18,23,"any",170,157,0,1],
+["CRPF Constable",1,"any",0,18,23,"any",170,157,0,1],
+["ITBP Constable",1,"any",0,18,23,"any",170,157,0,1],
+["Assam Rifles Rifleman",1,"any",0,18,23,"any",170,157,0,1],
 ["Railway Group D",1,"any",0,18,33,"any",0,0,1,1],
 ["Railway NTPC Undergraduate",2,"any",50,18,30,"any",0,0,1,1],
 ["Railway NTPC Graduate",3,"any",0,18,33,"any",0,0,1,1],
 ["Railway ALP",1,"science",0,18,30,"any",0,0,0,1],
 ["Railway Technician",1,"science",0,18,33,"any",0,0,1,1],
+["Railway RPF Constable",1,"any",0,18,25,"any",165,157,0,1],
+["Railway RPF SI",3,"any",0,20,25,"any",165,157,0,1],
+["Railway JE",3,"science",0,18,33,"any",0,0,1,1],
 ["WB Police Constable",1,"any",0,18,30,"any",167,160,1,1],
 ["WB Police SI",3,"any",0,20,30,"any",167,160,1,1],
 ["Kolkata Police Constable",1,"any",0,18,30,"any",167,160,1,1],
 ["WBPSC Clerkship",1,"any",0,18,40,"any",0,0,1,1],
 ["WBPSC Miscellaneous",3,"any",0,20,39,"any",0,0,1,1],
 ["WBCS",3,"any",0,21,36,"any",0,0,1,1],
+["WB Gram Panchayat",2,"any",0,18,40,"any",0,0,1,1],
+["WB Anganwadi Karmi",2,"any",0,18,35,"female",0,0,1,1],
+["WB ASHA Karmi",1,"any",0,30,40,"female",0,0,1,1],
+["WB Court Clerk",2,"any",0,18,40,"any",0,0,1,1],
+["WB Food SI",3,"any",0,18,40,"any",0,0,1,1],
+["WB Excise Constable",1,"any",0,18,27,"any",167,160,1,1],
 ["IBPS Clerk (Bank)",3,"any",0,20,28,"any",0,0,1,1],
 ["IBPS PO (Bank)",3,"any",0,20,30,"any",0,0,1,1],
+["IBPS SO (Specialist Officer)",3,"any",0,20,30,"any",0,0,1,1],
 ["SBI Clerk",3,"any",0,20,28,"any",0,0,1,1],
 ["SBI PO",3,"any",0,21,30,"any",0,0,1,1],
 ["RRB Clerk (Gramin Bank)",3,"any",0,20,28,"any",0,0,1,1],
+["RRB PO (Gramin Bank)",3,"any",0,18,30,"any",0,0,1,1],
+["RBI Assistant",3,"any",0,20,28,"any",0,0,1,1],
+["RBI Grade B",3,"any",60,21,30,"any",0,0,1,1],
+["LIC AAO",3,"any",0,21,30,"any",0,0,1,1],
+["LIC ADO",3,"any",0,21,30,"any",0,0,1,1],
+["NABARD Grade A",3,"any",0,21,30,"any",0,0,1,1],
+["SEBI Grade A",3,"any",0,21,30,"any",0,0,1,1],
 ["UPSC Civil Services (IAS/IPS)",3,"any",0,21,32,"any",0,0,1,1],
+["UPSC IES / ISS",3,"science",0,21,30,"any",0,0,1,1],
+["UPSC CAPF Assistant Commandant",3,"any",0,20,25,"any",165,157,0,1],
+["UPPSC PCS",3,"any",0,21,40,"any",0,0,1,1],
+["BPSC (Bihar PSC)",3,"any",0,20,37,"any",0,0,1,1],
+["MPPSC",3,"any",0,21,40,"any",0,0,1,1],
 ["WB Primary TET",2,"any",50,18,40,"any",0,0,1,1],
 ["CTET",2,"any",50,18,60,"any",0,0,1,1],
+["UGC NET",3,"any",55,21,60,"any",0,0,1,1],
+["CSIR NET",3,"science",55,21,60,"any",0,0,1,1],
 ["India Post GDS",1,"any",0,18,40,"any",0,0,1,1],
-["SSC Selection Post",1,"any",0,18,30,"any",0,0,1,1],
+["India Post MTS",1,"any",0,18,25,"any",0,0,1,1],
+["India Post Postman",2,"any",0,18,27,"any",0,0,1,1],
 ["WBJEE (Engineering)",2,"science",45,17,60,"any",0,0,1,1],
 ["JEE Main",2,"science",0,16,60,"any",0,0,1,1],
 ["JEE Advanced (IIT)",2,"science",75,16,25,"any",0,0,1,1],
 ["NEET UG (MBBS/BDS)",2,"science",50,17,60,"any",0,0,1,1],
+["NEET PG",3,"science",50,21,60,"any",0,0,1,1],
+["GATE (M.Tech)",3,"science",0,21,60,"any",0,0,1,1],
+["CAT (MBA)",3,"any",50,20,60,"any",0,0,1,1],
 ["JENPAS UG (Nursing/Paramedical)",2,"science",45,17,35,"any",0,0,1,1],
 ["JENPAS PG",3,"science",50,21,45,"any",0,0,1,1],
 ["ANM Nursing (WB)",2,"any",40,17,35,"female",0,0,1,1],
@@ -117,45 +160,92 @@ const EXAMS=[
 ["Agriculture (ICAR / WB)",2,"science",50,16,25,"any",0,0,1,1],
 ["Veterinary (NEET diye)",2,"science",50,17,25,"any",0,0,1,1],
 ["CUET UG (Central University)",2,"any",0,16,60,"any",0,0,1,1],
+["CUET PG",3,"any",0,20,60,"any",0,0,1,1],
 ["CLAT (Law)",2,"any",45,17,60,"any",0,0,1,1],
 ["NIFT / NID (Design)",2,"any",0,16,24,"any",0,0,1,1],
-["Hotel Management (NCHMCT)",2,"any",0,17,25,"any",0,0,1,1]
+["Hotel Management (NCHMCT)",2,"any",0,17,25,"any",0,0,1,1],
+["ISRO Scientist",3,"science",65,21,28,"any",0,0,1,1],
+["DRDO Scientist",3,"science",60,21,28,"any",0,0,1,1],
+["ONGC / PSU (GATE diye)",3,"science",60,21,30,"any",0,0,1,1]
 ];
 const FORMS={
-"JEE Main":["Session 2 form asche","2027-02-03","jeemain.nta.nic.in"],
-"Railway Group D":["Form ashar kotha (tentative)","2027-02-03","rrbapply.gov.in"],
-"Navy Agniveer SSR":["Official site e check koro","","joinindiannavy.gov.in"],
-"Navy Agniveer MR":["Official site e check koro","","joinindiannavy.gov.in"],
-"WBJEE (Engineering)":["Notification er opekkha","","wbjeeb.nic.in"],
-"JENPAS UG (Nursing/Paramedical)":["Notification er opekkha","","wbjeeb.nic.in"],
-"NEET UG (MBBS/BDS)":["Form February te ashar kotha","","neet.nta.nic.in"],
-"SSC GD Constable":["Notification er opekkha","","ssc.gov.in"],
-"WB Police Constable":["Notification er opekkha","","prb.wb.gov.in"],
-"Army Agniveer GD":["Notification er opekkha","","joinindianarmy.nic.in"],
-"Air Force Agniveer Science":["Notification er opekkha","","agniveervayu.cdac.in"]
+"JEE Main":["cholche","Session 2 form asche","2027-02-03","jeemain.nta.nic.in"],
+"Railway Group D":["ashbe","Form ashar kotha (tentative)","2027-02-03","rrbapply.gov.in"],
+"NEET UG (MBBS/BDS)":["ashbe","Form February te ashar kotha","","neet.nta.nic.in"]
 };
 const QUAL={"11 Appearing":1,"10th Pass":1,"12 Appearing":1.5,"12th Pass":2,"Graduate":3};
 const QNAME={1:"10th",2:"12th",3:"Graduate"};
 const APPEARING=new Set(["NDA","WBJEE (Engineering)","JEE Main","JEE Advanced (IIT)","NEET UG (MBBS/BDS)","JENPAS UG (Nursing/Paramedical)","ANM Nursing (WB)","GNM Nursing (WB)","WB ANM/GNM Entrance","CUET UG (Central University)","CLAT (Law)","NIFT / NID (Design)","Hotel Management (NCHMCT)","Pharmacy (D.Pharm / B.Pharm, WBJEE)","Agriculture (ICAR / WB)","Veterinary (NEET diye)","Paramedical (DMLT / Radiology / OT)","B.Sc Nursing (WB, JENPAS diye)","AIIMS B.Sc Nursing","Military Nursing Service (MNS)"]);
 const PREP=[
-[["Agniveer","NDA","CDS","AFCAT","SSC GD","Police"],["Porikkha: Math, Reasoning, GK, English (MCQ)","Boi: RS Aggarwal, Lucent GK","Routine: 1 ghonta Math, 1 ghonta Reasoning, 30 min GK, 30 min English","Sharirik: Protidin dour + push-up"]],
-[["SSC","Railway","WBPSC","Clerkship","Miscellaneous","GDS","Selection Post"],["Porikkha: Math, Reasoning, GK, English","Boi: RS Aggarwal, Lucent GK, ager bochhorer proshno","Routine: 2 ghonta Math+Reasoning, 1 ghonta GK, 30 min English","Mock: Soptahe 3 te timer diye"]],
-[["Bank","IBPS","SBI","RRB Clerk"],["Porikkha: Math, Reasoning, English, GK, Computer","Boi: RS Aggarwal","Routine: Timer diye 50 Math + 50 Reasoning","English: Protidin khoborer kagoj"]],
+[["Agniveer","NDA","CDS","AFCAT","SSC GD","Police","BSF","CISF","CRPF","ITBP","Assam Rifles","CAPF","RPF"],["Porikkha: Math, Reasoning, GK, English (MCQ)","Boi: RS Aggarwal, Lucent GK","Routine: 1 ghonta Math, 1 ghonta Reasoning, 30 min GK, 30 min English","Sharirik: Protidin dour + push-up"]],
+[["SSC","Railway","WBPSC","Clerkship","Miscellaneous","GDS","Selection Post","Post","Court","Gram Panchayat","Food","Excise"],["Porikkha: Math, Reasoning, GK, English","Boi: RS Aggarwal, Lucent GK, ager bochhorer proshno","Routine: 2 ghonta Math+Reasoning, 1 ghonta GK, 30 min English","Mock: Soptahe 3 te timer diye"]],
+[["Bank","IBPS","SBI","RRB","RBI","LIC","NABARD","SEBI"],["Porikkha: Math, Reasoning, English, GK, Computer","Boi: RS Aggarwal","Routine: Timer diye 50 Math + 50 Reasoning","English: Protidin khoborer kagoj"]],
 [["NEET","Veterinary"],["Porikkha: Physics, Chemistry, Biology","Boi: NCERT Biology line dhore","Routine: Biology 3 ghonta, Chemistry 2, Physics 2","Mock: Protidin 100 MCQ"]],
-[["JEE","WBJEE","Pharmacy","Agriculture"],["Porikkha: Physics, Chemistry, Maths","Boi: NCERT, HC Verma, RD Sharma","Routine: Maths 2 ghonta, Physics 2, Chemistry 2","Mock: Soptahe 2 to full mock"]],
-[["JENPAS","Nursing","Paramedical","ANM","GNM","MNS"],["Porikkha: Physics, Chemistry, Biology, English, GK","Boi: Class 11-12 Science + MCQ boi","Routine: Biology beshi, protidin 100 MCQ","English/GK: 30 min kore"]],
-[["WBCS","UPSC"],["Porikkha: History, Geography, Polity, Economy, Science","Boi: NCERT 6-12, Laxmikanth, Lucent GK","Routine: 6-8 ghonta + newspaper","Note: Chhoto note banao"]],
-[["TET","CTET"],["Porikkha: Child Development, Bangla, English, Math, EVS","Boi: Class 1-5 er boi + MCQ boi","Routine: 2 subject, 50 MCQ","Child Development sobcheye important"]],
-[["CUET","CLAT","NIFT","Hotel"],["Porikkha: Class 12 subject + English + General Test","Boi: Class 12 boi + MCQ boi","Routine: Subject 2 ghonta, English 1, GK 30 min","Mock: Soptahe 2 to"]]
+[["JEE","WBJEE","Pharmacy","Agriculture","GATE","ISRO","DRDO","ONGC"],["Porikkha: Physics, Chemistry, Maths / nijer subject","Boi: NCERT, HC Verma, RD Sharma","Routine: Maths 2 ghonta, Physics 2, Chemistry 2","Mock: Soptahe 2 to full mock"]],
+[["JENPAS","Nursing","Paramedical","ANM","GNM","MNS","ASHA","Anganwadi"],["Porikkha: Physics, Chemistry, Biology, English, GK","Boi: Class 11-12 Science + MCQ boi","Routine: Biology beshi, protidin 100 MCQ","English/GK: 30 min kore"]],
+[["WBCS","UPSC","UPPSC","BPSC","MPPSC"],["Porikkha: History, Geography, Polity, Economy, Science","Boi: NCERT 6-12, Laxmikanth, Lucent GK","Routine: 6-8 ghonta + newspaper","Note: Chhoto note banao"]],
+[["TET","CTET","UGC NET","CSIR NET"],["Porikkha: Child Development / nijer subject, Bangla, English, Math, EVS","Boi: Class 1-5 er boi + MCQ boi","Routine: 2 subject, 50 MCQ"]],
+[["CUET","CLAT","NIFT","Hotel","CAT"],["Porikkha: Class 12 / Graduate subject + English + General Test","Boi: Class 12 boi + MCQ boi","Routine: Subject 2 ghonta, English 1, GK 30 min","Mock: Soptahe 2 to"]]
+];
+const STAGES=[
+[["Agniveer","SSC GD","Police","BSF","CISF","CRPF","ITBP","Assam Rifles","RPF","Excise"],["1. Likhit porikkha (MCQ)","2. Sharirik porikkha (dour, uchhota, ojon)","3. Medical","4. Merit list"]],
+[["NDA","CDS","AFCAT","CAPF"],["1. Likhit porikkha","2. SSB / Interview","3. Medical","4. Merit list"]],
+[["Bank","IBPS","SBI","RRB","RBI","LIC","NABARD","SEBI"],["1. Prelims","2. Mains","3. Interview (kuchu pode)","4. Document jachai"]],
+[["NEET","JEE","WBJEE","JENPAS","CUET","CLAT","NIFT","Hotel","Agriculture","Veterinary","Pharmacy","Nursing","Paramedical","ANM","GNM","MNS","GATE","CAT"],["1. Entrance porikkha (MCQ)","2. Rank / Merit list","3. Counselling","4. College e vorti"]],
+[["WBCS","UPSC","UPPSC","BPSC","MPPSC"],["1. Prelims","2. Mains (lekha porikkha)","3. Interview","4. Merit list"]],
+[["TET","CTET","UGC NET","CSIR NET"],["1. Likhit porikkha (MCQ)","2. Merit list","3. Interview / Document jachai"]]
 ];
 function prep(naam){
  for(const [words,lines] of PREP) if(words.some(w=>naam.includes(w))) return lines;
  return ["Syllabus official website theke download kore poro","Ager bochhorer proshno solve koro"];
 }
+function stages(naam){
+ for(const [words,lines] of STAGES) if(words.some(w=>naam.includes(w))) return lines;
+ return ["1. Likhit porikkha","2. Merit list","3. Document jachai","4. Medical"];
+}
+function formOf(naam){
+ return FORMS[naam]||["opekkha","Notification er opekkha","","Latest Update botam e dekho"];
+}
+function updateBtn(naam){
+ return `<a href="https://www.google.com/search?q=${encodeURIComponent(naam+" form fill up last date latest update")}" target="_blank" style="display:block;text-align:center;background:#ff5252;color:#fff;text-decoration:none;padding:10px;font-weight:bold;border-radius:8px;margin-top:10px">🔴 Latest Update Dekho</a>`;
+}
+function pdfBtn(naam){
+ return `<a href="https://www.google.com/search?q=${encodeURIComponent(naam+" previous year question paper pdf")}" target="_blank" style="display:block;text-align:center;background:#7c4dff;color:#fff;text-decoration:none;padding:10px;font-weight:bold;border-radius:8px;margin-top:10px">📄 Previous Year Question PDF</a>`;
+}
+document.getElementById("examList").innerHTML=EXAMS.map(e=>`<option value="${e[0]}">`).join("");
+function searchExam(){
+ const lekha=document.getElementById("searchExam").value.trim().toLowerCase();
+ const e=EXAMS.find(x=>x[0].toLowerCase()===lekha)||EXAMS.find(x=>x[0].toLowerCase().includes(lekha));
+ if(!lekha||!e){
+  document.getElementById("result").innerHTML="<p class='red'>Ei naam e kono porikkha pelam na. Upor theke ekta beche nao.</p>";
+  return;
+ }
+ const [naam,eq,es,epct,amin,amax,eg,hm,hf]=e;
+ const f=formOf(naam);
+ let h=`<h2 class="green">📖 ${naam}</h2><div class="card">`;
+ h+=`🎓 Joggota: ${QNAME[eq]} pass${es==="science"?" (Science)":""}<br>`;
+ if(epct)h+=`📊 Kom pokkhe ${epct}% nombor lagbe<br>`;
+ h+=`🎂 Boyos: ${amin} theke ${amax} bochhor<br>`;
+ if(eg!=="any")h+=`👤 Sudhu ${eg==="male"?"chheleder":"meyeder"} jonno<br>`;
+ if(hm||hf)h+=`📏 Uchhota: chhele ${hm} cm, meye ${hf} cm<br>`;
+ h+=`📝 ${f[1]}${f[2]?" | Last date: "+f[2]:""} | ${f[3]}<br>`;
+ h+=`<br><b>🪜 Kon kon stage thake:</b><br>`;
+ for(const s of stages(naam))h+=`${s}<br>`;
+ h+=`<br><b>📚 Kivabe preparation nebe:</b><br>`;
+ for(const line of prep(naam))h+=`• ${line}<br>`;
+ h+=updateBtn(naam)+pdfBtn(naam)+"</div>";
+ document.getElementById("result").innerHTML=h;
+ window.scrollTo(0,document.body.scrollHeight);
+}
 function showLatest(){
- let h="<h2 class='green'>🆕 Latest Form Gulo</h2>";
- for(const naam in FORMS){const f=FORMS[naam];
-  h+=`<div class="card"><b class="green">📝 ${naam}</b><br>${f[0]}${f[1]?"<br>Last date: "+f[1]:""}<br><small>${f[2]}</small></div>`;}
+ const bhag=[["cholche","🟢 Ekhon Form Cholche"],["ashbe","🟡 Samne Ashar Kotha"],["opekkha","⚪ Notification Er Opekkha"]];
+ let h="<h2 class='green'>🆕 Latest Form Gulo ("+EXAMS.length+" ta porikkha)</h2>";
+ for(const [key,title] of bhag){
+  h+=`<h3>${title}</h3>`;
+  for(const e of EXAMS){const naam=e[0],f=formOf(naam);
+   if(f[0]!==key)continue;
+   h+=`<div class="card"><b class="green">📝 ${naam}</b><br>${f[1]}${f[2]?"<br>Last date: "+f[2]:""}<br><small>${f[3]}</small>${updateBtn(naam)}</div>`;}
+ }
  document.getElementById("result").innerHTML=h+"<p>⚠ Date bodlate pare, official website e dekhe nebe.</p>";
  window.scrollTo(0,document.body.scrollHeight);
 }
@@ -204,10 +294,11 @@ function check(){
  if(qual===2.5)h+=`<h3 class="green">🎓 Tumi ${gradYear} e porcho, final year hisebe form bhorte parbe.</h3>`;
  h+=`<h2 class="green">✅ Tumi ${ok.length}ti porikkhay ELIGIBLE</h2>`;
  for(const [naam] of ok){
-  h+=`<div class="card"><b class="green">✔ ${naam}</b><br>📚 Kivabe preparation nebe:<br>`;
+  const f=formOf(naam);
+  h+=`<div class="card"><b class="green">✔ ${naam}</b><br>🪜 Stage: ${stages(naam).join(" → ")}<br>📚 Kivabe preparation nebe:<br>`;
   for(const line of prep(naam))h+=`• ${line}<br>`;
-  if(FORMS[naam])h+=`<small>📝 ${FORMS[naam][0]}${FORMS[naam][1]?" | Last date: "+FORMS[naam][1]:""} | ${FORMS[naam][2]}</small>`;
-  h+="</div>";
+  h+=`<small>📝 ${f[1]}${f[2]?" | Last date: "+f[2]:""} | ${f[3]}</small>`;
+  h+=updateBtn(naam)+pdfBtn(naam)+"</div>";
  }
  h+=`<h2 class="red">❌ ${no.length}ti porikkhay ekhon parbe na</h2>`;
  for(const [naam,r] of no)h+=`<div class="card"><b class="red">✘ ${naam}</b><br><small>${r.map(x=>"Karon: "+x).join("<br>")}</small></div>`;
