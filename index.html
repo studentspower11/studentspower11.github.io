@@ -20,6 +20,9 @@ button{width:100%;padding:14px;font-size:17px;font-weight:bold;border:0;border-r
 <h1>Kon Porikkha Dite Parbo?</h1>
 <a class="download" href="https://github.com/studentspower11/studentspower11.github.io/releases">📥 App Download Koro</a>
 <button class="latest" onclick="showLatest()">🆕 Latest Form</button>
+<button class="search" onclick="showPdfs()">📚 PDF Notes</button>
+<button class="latest" onclick="showAdmin()">🔐 Admin Login</button>
+<div id="adminBox"></div>
 <label>🔎 Kon porikkhar bishoye jante chao?</label>
 <input id="searchExam" list="examList" placeholder="Jemon: SSC GD, NEET, WBJEE">
 <datalist id="examList"></datalist>
@@ -208,6 +211,83 @@ function check(){
  for(const[naam,r]of no)h+=`<div class="card"><b class="red">✘ ${naam}</b><br><small>${r.map(x=>"Karon: "+x).join("<br>")}</small></div>`;
  h+="<p>⚠ Eta prathomik dharona. Official notification dekhe nebe.</p>";
  document.getElementById("result").innerHTML=h;window.scrollTo(0,document.body.scrollHeight);
+}
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyC303WOvU6P9oZc4baABB8bl44jlyjNtZI",
+  authDomain: "students-power-b1830.firebaseapp.com",
+  projectId: "students-power-b1830",
+  storageBucket: "students-power-b1830.firebasestorage.app",
+  messagingSenderId: "815020924218",
+  appId: "1:815020924218:web:79ca762d51fabdf72e0403"
+});
+const db = firebase.firestore();
+const ADMIN = "rohitmahato020108@gmail.com";
+let isAdmin = false;
+firebase.auth().onAuthStateChanged(u=>{
+  isAdmin = !!(u && u.email === ADMIN);
+  if(isAdmin) showAdminPanel();
+});
+async function showPdfs(){
+  const box = document.getElementById("result");
+  box.innerHTML = "<p>⏳ PDF list asche...</p>";
+  try{
+    const snap = await db.collection("pdfs").orderBy("time","desc").get();
+    if(snap.empty){ box.innerHTML = "<p>Ekho no kono PDF nei.</p>"; return; }
+    let h = "<h2 class='green'>📚 PDF Notes</h2>";
+    snap.forEach(d=>{
+      const p = d.data();
+      h += `<div class="card"><b class="green">📄 ${p.name}</b>
+        <a href="${p.link}" target="_blank" style="display:block;text-align:center;background:#7c4dff;color:#fff;text-decoration:none;padding:10px;font-weight:bold;border-radius:8px;margin-top:10px">📖 PDF Kholo</a>`;
+      if(isAdmin) h += `<button class="latest" onclick="deletePdf('${d.id}')">🗑 Muche Felo</button>`;
+      h += "</div>";
+    });
+    box.innerHTML = h;
+  }catch(e){ box.innerHTML = "<p class='red'>PDF list ana gelo na: " + e.message + "</p>"; }
+  window.scrollTo(0,document.body.scrollHeight);
+}
+function showAdmin(){
+  if(isAdmin){ showAdminPanel(); return; }
+  document.getElementById("adminBox").innerHTML = `
+    <div class="card"><b class="green">🔐 Admin Login</b>
+    <label>Email:</label><input id="adminEmail" type="email" placeholder="Admin email">
+    <label>Password:</label><input id="adminPass" type="password" placeholder="Password">
+    <button class="check" onclick="adminLogin()">Login Koro</button></div>`;
+  window.scrollTo(0,0);
+}
+async function adminLogin(){
+  try{
+    await firebase.auth().signInWithEmailAndPassword(
+      document.getElementById("adminEmail").value.trim(),
+      document.getElementById("adminPass").value);
+  }catch(e){ alert("Login holo na: " + e.message); }
+}
+function showAdminPanel(){
+  document.getElementById("adminBox").innerHTML = `
+    <div class="card"><b class="green">✅ Admin hisebe login acho</b>
+    <label>PDF er naam:</label><input id="pdfName" placeholder="Jemon: SSC GD Math Notes">
+    <label>PDF er link (Google Drive):</label><input id="pdfLink" placeholder="https://drive.google.com/...">
+    <button class="search" onclick="addPdf()">📤 PDF Jog Koro</button>
+    <button class="latest" onclick="firebase.auth().signOut();location.reload()">Logout</button></div>`;
+}
+async function addPdf(){
+  const name = document.getElementById("pdfName").value.trim();
+  const link = document.getElementById("pdfLink").value.trim();
+  if(!name || !link){ alert("Naam ar link dutoi dao."); return; }
+  try{
+    await db.collection("pdfs").add({name, link, time: Date.now()});
+    alert("PDF jog hoye geche!");
+    showPdfs();
+  }catch(e){ alert("Jog holo na: " + e.message); }
+}
+async function deletePdf(id){
+  if(!confirm("Ei PDF ta muche felbe?")) return;
+  await db.collection("pdfs").doc(id).delete();
+  showPdfs();
 }
 </script>
 </body>
