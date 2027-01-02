@@ -5,28 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kon Porikkha Dite Parbo?</title>
 <style>
-body{font-family:Arial,sans-serif;background:#111;color:#fff;margin:0;padding:16px}
-h1{color:#00d5e8;font-size:24px}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0a0e27;color:#fff;margin:0;padding:16px 16px 110px}
 label{display:block;margin:14px 0 4px}
-input,select{width:100%;padding:12px;font-size:16px;border-radius:8px;border:0;box-sizing:border-box}
-button{width:100%;padding:14px;font-size:17px;font-weight:bold;border:0;border-radius:10px;margin-top:16px;cursor:pointer}
-.check{background:#00d5e8;color:#000}.latest{background:#ff9800;color:#000}.search{background:#00c853;color:#fff}
-.download{display:block;text-align:center;background:#00c853;color:#fff;text-decoration:none;padding:14px;font-size:17px;font-weight:bold;border-radius:10px;margin-top:16px}
-.card{background:#1c1c1c;border-radius:10px;padding:12px;margin:10px 0}
-.green{color:#00e676}.red{color:#ff5252}small{color:#ccc}
+input,select{width:100%;padding:12px;font-size:16px;border-radius:12px;border:1px solid #2a2f5a;background:#141836;color:#fff}
+button{width:100%;padding:14px;font-size:17px;font-weight:bold;border:0;border-radius:12px;margin-top:16px;cursor:pointer}
+.check{background:linear-gradient(90deg,#00d5e8,#7c4dff);color:#fff}
+.latest{background:#ff9800;color:#000}.search{background:#00c853;color:#fff}
+.hero{background:linear-gradient(135deg,#1565c0,#7c4dff);border-radius:20px;padding:24px 18px;text-align:center;margin-bottom:16px}
+.hero .cap{font-size:48px}
+.hero h1{margin:6px 0 4px;font-size:25px}
+.hero p{margin:0;color:#dbe4ff;font-size:14px}
+.chips{margin-top:14px}
+.chips span{display:inline-block;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:bold;margin:0 4px}
+.download{display:block;text-align:center;background:#00c853;color:#fff;text-decoration:none;padding:14px;font-size:17px;font-weight:bold;border-radius:12px;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.cardbtn{background:#141836;border:1px solid #2a2f5a;border-radius:18px;padding:22px 10px;text-align:center;font-size:16px;font-weight:bold;color:#fff;cursor:pointer;margin:0}
+.cardbtn span{display:block;font-size:36px;margin-bottom:8px}
+.cardbtn small{display:block;color:#9aa3c7;font-weight:normal;margin-top:4px;font-size:12px}
+.pills{margin-top:10px}
+.pills button{width:auto;display:inline-block;background:#141836;border:1px solid #00d5e8;color:#00d5e8;padding:8px 16px;border-radius:20px;font-size:14px;margin:4px 4px 0 0}
+.card{background:#141836;border:1px solid #2a2f5a;border-radius:14px;padding:12px;margin:10px 0}
+.green{color:#00e676}.red{color:#ff5252}small{color:#9aa3c7}
+.page{display:none}.page.active{display:block}
+.bottomnav{position:fixed;left:14px;right:14px;bottom:14px;background:#141836;border:1px solid #2a2f5a;border-radius:24px;display:flex;z-index:10;padding:6px}
+.bottomnav button{flex:1;background:none;color:#9aa3c7;font-size:12px;padding:8px 0;margin:0;border-radius:18px}
+.bottomnav button span{display:block;font-size:21px}
+.bottomnav button.active{color:#00d5e8;background:rgba(0,213,232,.12)}
 </style>
 </head>
 <body>
+
+<div id="page-home" class="page active">
+<div class="hero">
+<div class="cap">🎓</div>
 <h1>Kon Porikkha Dite Parbo?</h1>
+<p>Tomar joggota onujayi sothik porikkha khuje nao</p>
+<div class="chips"><span id="examCount">100+ Exams</span><span>📚 Free PDF Notes</span></div>
+</div>
 <a class="download" href="https://github.com/studentspower11/studentspower11.github.io/releases">📥 App Download Koro</a>
-<button class="latest" onclick="showLatest()">🆕 Latest Form</button>
-<button class="search" onclick="showPdfs()">📚 PDF Notes</button>
-<button class="latest" onclick="showAdmin()">🔐 Admin Login</button>
-<div id="adminBox"></div>
 <label>🔎 Kon porikkhar bishoye jante chao?</label>
 <input id="searchExam" list="examList" placeholder="Jemon: SSC GD, NEET, WBJEE">
 <datalist id="examList"></datalist>
 <button class="search" onclick="searchExam()">📖 Bistarito Dekho</button>
+<div class="cards">
+<button class="cardbtn" onclick="showLatest()"><span>🆕</span>Latest Form<small>Cholti form gulo dekho</small></button>
+<button class="cardbtn" onclick="goPage('pdf')"><span>📚</span>PDF Notes<small>Free notes poro</small></button>
+<button class="cardbtn" onclick="goPage('elig')"><span>✅</span>Eligibility Check<small>Kon porikkha dite parbe</small></button>
+<button class="cardbtn" onclick="goPage('admin')"><span>🔐</span>Admin Login<small>Sudhu admin er jonno</small></button>
+</div>
+<h3>🔥 Popular Exams</h3>
+<div class="pills">
+<button onclick="quickSearch('SSC GD Constable')">SSC GD</button>
+<button onclick="quickSearch('NEET UG (MBBS/BDS)')">NEET</button>
+<button onclick="quickSearch('WBJEE (Engineering)')">WBJEE</button>
+<button onclick="quickSearch('Railway Group D')">Railway</button>
+<button onclick="quickSearch('Navy Agniveer SSR')">Navy SSR</button>
+<button onclick="quickSearch('WB Police Constable')">WB Police</button>
+</div>
+<div id="resultHome"></div>
+</div>
+
+<div id="page-elig" class="page">
+<h2 class="green">✅ Eligibility Check</h2>
 <label>Boyos (bochhor):</label>
 <input id="age" type="number" step="0.5" placeholder="Tomar boyos lekho">
 <label>Shikkhagoto joggota:</label>
@@ -53,8 +94,40 @@ button{width:100%;padding:14px;font-size:17px;font-weight:bold;border:0;border-r
 <label>Bam chokher power (na thakle 0):</label>
 <input id="leftEye" type="number" step="0.25" placeholder="Jemon: -2.00">
 <button class="check" onclick="check()">🔍 Kon porikkha dite parbo?</button>
-<div id="result"></div>
+<div id="resultElig"></div>
+</div>
+
+<div id="page-pdf" class="page">
+<h2 class="green">📚 PDF Notes</h2>
+<div id="pdfList"><p>⏳ PDF list asche...</p></div>
+</div>
+
+<div id="page-admin" class="page">
+<h2 class="green">🔐 Admin</h2>
+<div id="adminBox"></div>
+</div>
+
+<div class="bottomnav">
+<button id="nav-home" class="active" onclick="goPage('home')"><span>🏠</span>Home</button>
+<button id="nav-elig" onclick="goPage('elig')"><span>✅</span>Eligibility</button>
+<button id="nav-pdf" onclick="goPage('pdf')"><span>📚</span>PDF</button>
+<button id="nav-admin" onclick="goPage('admin')"><span>🔐</span>Admin</button>
+</div>
+
 <script>
+function goPage(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".bottomnav button").forEach(b=>b.classList.remove("active"));
+  document.getElementById("page-"+name).classList.add("active");
+  document.getElementById("nav-"+name).classList.add("active");
+  window.scrollTo(0,0);
+  if(name==="pdf") showPdfs();
+  if(name==="admin") showAdmin();
+}
+function quickSearch(naam){
+  document.getElementById("searchExam").value=naam;
+  searchExam();
+}
 const EXAMS=[
 ["Navy Agniveer SSR",2,"science",50,17.5,21,"any",157,152,0,0],["Navy Agniveer MR",1,"any",50,17.5,21,"any",157,152,0,0],
 ["Army Agniveer GD",1,"any",45,17.5,21,"any",170,162,0,0],["Army Agniveer Technical",2,"science",50,17.5,21,"male",170,162,0,0],
@@ -107,6 +180,7 @@ const EXAMS=[
 ["Hotel Management (NCHMCT)",2,"any",0,17,25,"any",0,0,1,1],["ISRO Scientist",3,"science",65,21,28,"any",0,0,1,1],
 ["DRDO Scientist",3,"science",60,21,28,"any",0,0,1,1],["ONGC / PSU (GATE diye)",3,"science",60,21,30,"any",0,0,1,1]
 ];
+document.getElementById("examCount").textContent = "🎯 " + EXAMS.length + " ta Exams";
 const FORMS={"JEE Main":["cholche","Session 2 form asche","2027-02-03","jeemain.nta.nic.in"],
 "Railway Group D":["ashbe","Form ashar kotha (tentative)","2027-02-03","rrbapply.gov.in"],
 "NEET UG (MBBS/BDS)":["ashbe","Form February te ashar kotha","","neet.nta.nic.in"]};
@@ -139,7 +213,7 @@ document.getElementById("examList").innerHTML=EXAMS.map(e=>`<option value="${e[0
 function searchExam(){
  const lekha=document.getElementById("searchExam").value.trim().toLowerCase();
  const e=EXAMS.find(x=>x[0].toLowerCase()===lekha)||EXAMS.find(x=>x[0].toLowerCase().includes(lekha));
- if(!lekha||!e){document.getElementById("result").innerHTML="<p class='red'>Ei naam e kono porikkha pelam na.</p>";return;}
+ if(!lekha||!e){document.getElementById("resultHome").innerHTML="<p class='red'>Ei naam e kono porikkha pelam na.</p>";return;}
  const[naam,eq,es,epct,amin,amax,eg,hm,hf]=e;const f=formOf(naam);
  let h=`<h2 class="green">📖 ${naam}</h2><div class="card">🎓 Joggota: ${QNAME[eq]} pass${es==="science"?" (Science)":""}<br>`;
  if(epct)h+=`📊 Kom pokkhe ${epct}% lagbe<br>`;
@@ -151,7 +225,8 @@ function searchExam(){
  h+=`<br><b>📚 Preparation:</b><br>`;
  for(const l of prep(naam))h+="• "+l+"<br>";
  h+=updateBtn(naam)+pdfBtn(naam)+"</div>";
- document.getElementById("result").innerHTML=h;window.scrollTo(0,document.body.scrollHeight);
+ document.getElementById("resultHome").innerHTML=h;
+ document.getElementById("resultHome").scrollIntoView({behavior:"smooth"});
 }
 function showLatest(){
  let h=`<h2 class="green">🆕 Latest Form (${EXAMS.length} ta porikkha)</h2>`;
@@ -160,14 +235,14 @@ function showLatest(){
   for(const e of EXAMS){const f=formOf(e[0]);if(f[0]!==key)continue;
    h+=`<div class="card"><b class="green">📝 ${e[0]}</b><br>${f[1]}${f[2]?"<br>Last date: "+f[2]:""}<br><small>${f[3]}</small>${updateBtn(e[0])}</div>`;}
  }
- document.getElementById("result").innerHTML=h+"<p>⚠ Date bodlate pare, official website e dekhe nebe.</p>";
- window.scrollTo(0,document.body.scrollHeight);
+ document.getElementById("resultHome").innerHTML=h+"<p>⚠ Date bodlate pare, official website e dekhe nebe.</p>";
+ document.getElementById("resultHome").scrollIntoView({behavior:"smooth"});
 }
 function check(){
  const lagbe=[["age","Boyos"],["qual","Shikkhagoto joggota"],["stream","Bibhag"],["gender","Chhele / Meye"],["category","Category"],["height","Uchhota"]];
  for(const[id,naam]of lagbe){
   if(!document.getElementById(id).value){
-   document.getElementById("result").innerHTML=`<p class="red">⚠ Age "${naam}" ta bharo.</p>`;
+   document.getElementById("resultElig").innerHTML=`<p class="red">⚠ Age "${naam}" ta bharo.</p>`;
    document.getElementById(id).focus();return;
   }
  }
@@ -210,7 +285,8 @@ function check(){
  h+=`<h2 class="red">❌ ${no.length}ti porikkhay ekhon parbe na</h2>`;
  for(const[naam,r]of no)h+=`<div class="card"><b class="red">✘ ${naam}</b><br><small>${r.map(x=>"Karon: "+x).join("<br>")}</small></div>`;
  h+="<p>⚠ Eta prathomik dharona. Official notification dekhe nebe.</p>";
- document.getElementById("result").innerHTML=h;window.scrollTo(0,document.body.scrollHeight);
+ document.getElementById("resultElig").innerHTML=h;
+ document.getElementById("resultElig").scrollIntoView({behavior:"smooth"});
 }
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -233,12 +309,12 @@ firebase.auth().onAuthStateChanged(u=>{
   if(isAdmin) showAdminPanel();
 });
 async function showPdfs(){
-  const box = document.getElementById("result");
+  const box = document.getElementById("pdfList");
   box.innerHTML = "<p>⏳ PDF list asche...</p>";
   try{
     const snap = await db.collection("pdfs").orderBy("time","desc").get();
     if(snap.empty){ box.innerHTML = "<p>Ekho no kono PDF nei.</p>"; return; }
-    let h = "<h2 class='green'>📚 PDF Notes</h2>";
+    let h = "";
     snap.forEach(d=>{
       const p = d.data();
       h += `<div class="card"><b class="green">📄 ${p.name}</b>
@@ -248,7 +324,6 @@ async function showPdfs(){
     });
     box.innerHTML = h;
   }catch(e){ box.innerHTML = "<p class='red'>PDF list ana gelo na: " + e.message + "</p>"; }
-  window.scrollTo(0,document.body.scrollHeight);
 }
 function showAdmin(){
   if(isAdmin){ showAdminPanel(); return; }
@@ -257,7 +332,6 @@ function showAdmin(){
     <label>Email:</label><input id="adminEmail" type="email" placeholder="Admin email">
     <label>Password:</label><input id="adminPass" type="password" placeholder="Password">
     <button class="check" onclick="adminLogin()">Login Koro</button></div>`;
-  window.scrollTo(0,0);
 }
 async function adminLogin(){
   try{
@@ -281,7 +355,7 @@ async function addPdf(){
   try{
     await db.collection("pdfs").add({name, link, time: Date.now()});
     alert("PDF jog hoye geche!");
-    showPdfs();
+    goPage('pdf');
   }catch(e){ alert("Jog holo na: " + e.message); }
 }
 async function deletePdf(id){
