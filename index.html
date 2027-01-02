@@ -10,301 +10,204 @@ h1{color:#00d5e8;font-size:24px}
 label{display:block;margin:14px 0 4px}
 input,select{width:100%;padding:12px;font-size:16px;border-radius:8px;border:0;box-sizing:border-box}
 button{width:100%;padding:14px;font-size:17px;font-weight:bold;border:0;border-radius:10px;margin-top:16px;cursor:pointer}
-.check{background:#00d5e8;color:#000}
-.latest{background:#ff9800;color:#000}
-.search{background:#00c853;color:#fff}
+.check{background:#00d5e8;color:#000}.latest{background:#ff9800;color:#000}.search{background:#00c853;color:#fff}
 .download{display:block;text-align:center;background:#00c853;color:#fff;text-decoration:none;padding:14px;font-size:17px;font-weight:bold;border-radius:10px;margin-top:16px}
 .card{background:#1c1c1c;border-radius:10px;padding:12px;margin:10px 0}
-.green{color:#00e676}.red{color:#ff5252}
-small{color:#ccc}
+.green{color:#00e676}.red{color:#ff5252}small{color:#ccc}
 </style>
 </head>
 <body>
 <h1>Kon Porikkha Dite Parbo?</h1>
 <a class="download" href="https://github.com/studentspower11/studentspower11.github.io/releases">📥 App Download Koro</a>
 <button class="latest" onclick="showLatest()">🆕 Latest Form</button>
-
 <label>🔎 Kon porikkhar bishoye jante chao?</label>
 <input id="searchExam" list="examList" placeholder="Jemon: SSC GD, NEET, WBJEE">
 <datalist id="examList"></datalist>
 <button class="search" onclick="searchExam()">📖 Bistarito Dekho</button>
-
 <label>Boyos (bochhor):</label>
-<input id="age" type="number" step="0.5" value="19">
+<input id="age" type="number" step="0.5" placeholder="Tomar boyos lekho">
 <label>Shikkhagoto joggota:</label>
-<select id="qual">
-<option>11 Appearing</option><option>10th Pass</option>
-<option>12 Appearing</option><option selected>12th Pass</option><option>Graduate</option>
-</select>
+<select id="qual"><option value="">Beche nao</option><option>11 Appearing</option><option>10th Pass</option><option>12 Appearing</option><option>12th Pass</option><option>Graduate</option></select>
 <label>Graduate hole kon year e porcho:</label>
-<select id="gradYear">
-<option>Graduate noi</option><option>1st year</option><option>2nd year</option>
-<option>3rd year</option><option>4th year</option><option>Pass korechi</option>
-</select>
+<select id="gradYear"><option value="">Beche nao</option><option>Graduate noi</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option><option>Pass korechi</option></select>
 <label>Bibhag:</label>
-<select id="stream">
-<option>N/A (10th pass)</option><option selected>Science</option><option>Arts</option><option>Commerce</option>
-</select>
-<label><input id="subject" type="checkbox" checked style="width:auto"> 10th e Maths + Science chhilo</label>
+<select id="stream"><option value="">Beche nao</option><option>N/A (10th pass)</option><option>Science</option><option>Arts</option><option>Commerce</option></select>
+<label><input id="subject" type="checkbox" style="width:auto"> 10th e Maths + Science chhilo</label>
 <label>Class 10 e koto % peyechho:</label>
-<input id="pct10" type="number" value="65">
+<input id="pct10" type="number" placeholder="Jemon: 65">
 <label>Class 12 e koto % peyechho:</label>
-<input id="pct12" type="number" value="65">
+<input id="pct12" type="number" placeholder="Jemon: 65">
 <label>Graduation e koto % (na thakle 0):</label>
-<input id="pctGrad" type="number" value="0">
+<input id="pctGrad" type="number" placeholder="Jemon: 60">
 <label>Chhele / Meye:</label>
-<select id="gender"><option value="male">Chhele</option><option value="female">Meye</option></select>
+<select id="gender"><option value="">Beche nao</option><option value="male">Chhele</option><option value="female">Meye</option></select>
 <label>Category:</label>
-<select id="category"><option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option></select>
+<select id="category"><option value="">Beche nao</option><option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option></select>
 <label>Uchhota (cm):</label>
-<input id="height" type="number" value="168">
+<input id="height" type="number" placeholder="Jemon: 168">
 <label>Dan chokher power (na thakle 0):</label>
-<input id="rightEye" type="number" step="0.25" value="0" placeholder="-1.50">
+<input id="rightEye" type="number" step="0.25" placeholder="Jemon: -1.50">
 <label>Bam chokher power (na thakle 0):</label>
-<input id="leftEye" type="number" step="0.25" value="0" placeholder="-2.00">
+<input id="leftEye" type="number" step="0.25" placeholder="Jemon: -2.00">
 <button class="check" onclick="check()">🔍 Kon porikkha dite parbo?</button>
 <div id="result"></div>
-
 <script>
 const EXAMS=[
-["Navy Agniveer SSR",2,"science",50,17.5,21,"any",157,152,0,0],
-["Navy Agniveer MR",1,"any",50,17.5,21,"any",157,152,0,0],
-["Army Agniveer GD",1,"any",45,17.5,21,"any",170,162,0,0],
-["Army Agniveer Technical",2,"science",50,17.5,21,"male",170,162,0,0],
-["Army Agniveer Clerk",2,"any",60,17.5,21,"male",162,162,1,0],
-["Air Force Agniveer Science",2,"science",50,17.5,21,"any",152,152,0,0],
-["Air Force Agniveer Non-Science",2,"any",50,17.5,21,"any",152,152,0,0],
-["NDA",2,"any",0,16.5,19.5,"any",157,152,0,0],
-["CDS",3,"any",0,19,25,"any",157,152,0,0],
-["AFCAT",3,"any",60,20,24,"any",162,152,0,0],
-["SSC GD Constable",1,"any",0,18,23,"any",170,157,0,1],
-["SSC MTS",1,"any",0,18,25,"any",0,0,1,1],
-["SSC CHSL (12th)",2,"any",0,18,27,"any",0,0,1,1],
-["SSC CGL (Graduate)",3,"any",0,18,32,"any",0,0,1,1],
-["SSC Stenographer",2,"any",0,18,27,"any",0,0,1,1],
-["SSC JE (Diploma/B.Tech)",3,"science",0,18,30,"any",0,0,1,1],
-["SSC Selection Post",1,"any",0,18,30,"any",0,0,1,1],
-["SSC CPO (Delhi Police SI)",3,"any",0,20,25,"any",170,157,0,1],
-["SSC JHT (Hindi Translator)",3,"any",0,18,30,"any",0,0,1,1],
-["Delhi Police Constable",2,"any",0,18,25,"any",170,157,0,1],
-["BSF Constable",1,"any",0,18,23,"any",170,157,0,1],
-["CISF Constable",1,"any",0,18,23,"any",170,157,0,1],
-["CRPF Constable",1,"any",0,18,23,"any",170,157,0,1],
-["ITBP Constable",1,"any",0,18,23,"any",170,157,0,1],
-["Assam Rifles Rifleman",1,"any",0,18,23,"any",170,157,0,1],
-["Railway Group D",1,"any",0,18,33,"any",0,0,1,1],
-["Railway NTPC Undergraduate",2,"any",50,18,30,"any",0,0,1,1],
-["Railway NTPC Graduate",3,"any",0,18,33,"any",0,0,1,1],
-["Railway ALP",1,"science",0,18,30,"any",0,0,0,1],
-["Railway Technician",1,"science",0,18,33,"any",0,0,1,1],
-["Railway RPF Constable",1,"any",0,18,25,"any",165,157,0,1],
-["Railway RPF SI",3,"any",0,20,25,"any",165,157,0,1],
-["Railway JE",3,"science",0,18,33,"any",0,0,1,1],
-["WB Police Constable",1,"any",0,18,30,"any",167,160,1,1],
-["WB Police SI",3,"any",0,20,30,"any",167,160,1,1],
-["Kolkata Police Constable",1,"any",0,18,30,"any",167,160,1,1],
-["WBPSC Clerkship",1,"any",0,18,40,"any",0,0,1,1],
-["WBPSC Miscellaneous",3,"any",0,20,39,"any",0,0,1,1],
-["WBCS",3,"any",0,21,36,"any",0,0,1,1],
-["WB Gram Panchayat",2,"any",0,18,40,"any",0,0,1,1],
-["WB Anganwadi Karmi",2,"any",0,18,35,"female",0,0,1,1],
-["WB ASHA Karmi",1,"any",0,30,40,"female",0,0,1,1],
-["WB Court Clerk",2,"any",0,18,40,"any",0,0,1,1],
-["WB Food SI",3,"any",0,18,40,"any",0,0,1,1],
-["WB Excise Constable",1,"any",0,18,27,"any",167,160,1,1],
-["IBPS Clerk (Bank)",3,"any",0,20,28,"any",0,0,1,1],
-["IBPS PO (Bank)",3,"any",0,20,30,"any",0,0,1,1],
-["IBPS SO (Specialist Officer)",3,"any",0,20,30,"any",0,0,1,1],
-["SBI Clerk",3,"any",0,20,28,"any",0,0,1,1],
-["SBI PO",3,"any",0,21,30,"any",0,0,1,1],
-["RRB Clerk (Gramin Bank)",3,"any",0,20,28,"any",0,0,1,1],
-["RRB PO (Gramin Bank)",3,"any",0,18,30,"any",0,0,1,1],
-["RBI Assistant",3,"any",0,20,28,"any",0,0,1,1],
-["RBI Grade B",3,"any",60,21,30,"any",0,0,1,1],
-["LIC AAO",3,"any",0,21,30,"any",0,0,1,1],
-["LIC ADO",3,"any",0,21,30,"any",0,0,1,1],
-["NABARD Grade A",3,"any",0,21,30,"any",0,0,1,1],
-["SEBI Grade A",3,"any",0,21,30,"any",0,0,1,1],
-["UPSC Civil Services (IAS/IPS)",3,"any",0,21,32,"any",0,0,1,1],
-["UPSC IES / ISS",3,"science",0,21,30,"any",0,0,1,1],
-["UPSC CAPF Assistant Commandant",3,"any",0,20,25,"any",165,157,0,1],
-["UPPSC PCS",3,"any",0,21,40,"any",0,0,1,1],
-["BPSC (Bihar PSC)",3,"any",0,20,37,"any",0,0,1,1],
-["MPPSC",3,"any",0,21,40,"any",0,0,1,1],
-["WB Primary TET",2,"any",50,18,40,"any",0,0,1,1],
-["CTET",2,"any",50,18,60,"any",0,0,1,1],
-["UGC NET",3,"any",55,21,60,"any",0,0,1,1],
-["CSIR NET",3,"science",55,21,60,"any",0,0,1,1],
-["India Post GDS",1,"any",0,18,40,"any",0,0,1,1],
-["India Post MTS",1,"any",0,18,25,"any",0,0,1,1],
-["India Post Postman",2,"any",0,18,27,"any",0,0,1,1],
-["WBJEE (Engineering)",2,"science",45,17,60,"any",0,0,1,1],
-["JEE Main",2,"science",0,16,60,"any",0,0,1,1],
-["JEE Advanced (IIT)",2,"science",75,16,25,"any",0,0,1,1],
-["NEET UG (MBBS/BDS)",2,"science",50,17,60,"any",0,0,1,1],
-["NEET PG",3,"science",50,21,60,"any",0,0,1,1],
-["GATE (M.Tech)",3,"science",0,21,60,"any",0,0,1,1],
-["CAT (MBA)",3,"any",50,20,60,"any",0,0,1,1],
-["JENPAS UG (Nursing/Paramedical)",2,"science",45,17,35,"any",0,0,1,1],
-["JENPAS PG",3,"science",50,21,45,"any",0,0,1,1],
-["ANM Nursing (WB)",2,"any",40,17,35,"female",0,0,1,1],
-["GNM Nursing (WB)",2,"any",40,17,35,"any",0,0,1,1],
-["B.Sc Nursing (WB, JENPAS diye)",2,"science",45,17,35,"any",0,0,1,1],
-["AIIMS B.Sc Nursing",2,"science",55,17,25,"any",0,0,1,1],
-["Military Nursing Service (MNS)",2,"science",50,17,25,"female",0,152,1,0],
-["Post Basic B.Sc Nursing",3,"any",0,20,50,"any",0,0,1,1],
-["M.Sc Nursing",3,"science",55,22,50,"any",0,0,1,1],
-["WB ANM/GNM Entrance",2,"any",40,17,35,"any",0,0,1,1],
-["Paramedical (DMLT / Radiology / OT)",2,"science",45,17,35,"any",0,0,1,1],
-["Pharmacy (D.Pharm / B.Pharm, WBJEE)",2,"science",45,17,35,"any",0,0,1,1],
-["Agriculture (ICAR / WB)",2,"science",50,16,25,"any",0,0,1,1],
-["Veterinary (NEET diye)",2,"science",50,17,25,"any",0,0,1,1],
-["CUET UG (Central University)",2,"any",0,16,60,"any",0,0,1,1],
-["CUET PG",3,"any",0,20,60,"any",0,0,1,1],
-["CLAT (Law)",2,"any",45,17,60,"any",0,0,1,1],
-["NIFT / NID (Design)",2,"any",0,16,24,"any",0,0,1,1],
-["Hotel Management (NCHMCT)",2,"any",0,17,25,"any",0,0,1,1],
-["ISRO Scientist",3,"science",65,21,28,"any",0,0,1,1],
-["DRDO Scientist",3,"science",60,21,28,"any",0,0,1,1],
-["ONGC / PSU (GATE diye)",3,"science",60,21,30,"any",0,0,1,1]
+["Navy Agniveer SSR",2,"science",50,17.5,21,"any",157,152,0,0],["Navy Agniveer MR",1,"any",50,17.5,21,"any",157,152,0,0],
+["Army Agniveer GD",1,"any",45,17.5,21,"any",170,162,0,0],["Army Agniveer Technical",2,"science",50,17.5,21,"male",170,162,0,0],
+["Army Agniveer Clerk",2,"any",60,17.5,21,"male",162,162,1,0],["Air Force Agniveer Science",2,"science",50,17.5,21,"any",152,152,0,0],
+["Air Force Agniveer Non-Science",2,"any",50,17.5,21,"any",152,152,0,0],["NDA",2,"any",0,16.5,19.5,"any",157,152,0,0],
+["CDS",3,"any",0,19,25,"any",157,152,0,0],["AFCAT",3,"any",60,20,24,"any",162,152,0,0],
+["SSC GD Constable",1,"any",0,18,23,"any",170,157,0,1],["SSC MTS",1,"any",0,18,25,"any",0,0,1,1],
+["SSC CHSL (12th)",2,"any",0,18,27,"any",0,0,1,1],["SSC CGL (Graduate)",3,"any",0,18,32,"any",0,0,1,1],
+["SSC Stenographer",2,"any",0,18,27,"any",0,0,1,1],["SSC JE (Diploma/B.Tech)",3,"science",0,18,30,"any",0,0,1,1],
+["SSC Selection Post",1,"any",0,18,30,"any",0,0,1,1],["SSC CPO (Delhi Police SI)",3,"any",0,20,25,"any",170,157,0,1],
+["SSC JHT (Hindi Translator)",3,"any",0,18,30,"any",0,0,1,1],["Delhi Police Constable",2,"any",0,18,25,"any",170,157,0,1],
+["BSF Constable",1,"any",0,18,23,"any",170,157,0,1],["CISF Constable",1,"any",0,18,23,"any",170,157,0,1],
+["CRPF Constable",1,"any",0,18,23,"any",170,157,0,1],["ITBP Constable",1,"any",0,18,23,"any",170,157,0,1],
+["Assam Rifles Rifleman",1,"any",0,18,23,"any",170,157,0,1],["Railway Group D",1,"any",0,18,33,"any",0,0,1,1],
+["Railway NTPC Undergraduate",2,"any",50,18,30,"any",0,0,1,1],["Railway NTPC Graduate",3,"any",0,18,33,"any",0,0,1,1],
+["Railway ALP",1,"science",0,18,30,"any",0,0,0,1],["Railway Technician",1,"science",0,18,33,"any",0,0,1,1],
+["Railway RPF Constable",1,"any",0,18,25,"any",165,157,0,1],["Railway RPF SI",3,"any",0,20,25,"any",165,157,0,1],
+["Railway JE",3,"science",0,18,33,"any",0,0,1,1],["WB Police Constable",1,"any",0,18,30,"any",167,160,1,1],
+["WB Police SI",3,"any",0,20,30,"any",167,160,1,1],["Kolkata Police Constable",1,"any",0,18,30,"any",167,160,1,1],
+["WBPSC Clerkship",1,"any",0,18,40,"any",0,0,1,1],["WBPSC Miscellaneous",3,"any",0,20,39,"any",0,0,1,1],
+["WBCS",3,"any",0,21,36,"any",0,0,1,1],["WB Gram Panchayat",2,"any",0,18,40,"any",0,0,1,1],
+["WB Anganwadi Karmi",2,"any",0,18,35,"female",0,0,1,1],["WB ASHA Karmi",1,"any",0,30,40,"female",0,0,1,1],
+["WB Court Clerk",2,"any",0,18,40,"any",0,0,1,1],["WB Food SI",3,"any",0,18,40,"any",0,0,1,1],
+["WB Excise Constable",1,"any",0,18,27,"any",167,160,1,1],["IBPS Clerk (Bank)",3,"any",0,20,28,"any",0,0,1,1],
+["IBPS PO (Bank)",3,"any",0,20,30,"any",0,0,1,1],["IBPS SO (Specialist Officer)",3,"any",0,20,30,"any",0,0,1,1],
+["SBI Clerk",3,"any",0,20,28,"any",0,0,1,1],["SBI PO",3,"any",0,21,30,"any",0,0,1,1],
+["RRB Clerk (Gramin Bank)",3,"any",0,20,28,"any",0,0,1,1],["RRB PO (Gramin Bank)",3,"any",0,18,30,"any",0,0,1,1],
+["RBI Assistant",3,"any",0,20,28,"any",0,0,1,1],["RBI Grade B",3,"any",60,21,30,"any",0,0,1,1],
+["LIC AAO",3,"any",0,21,30,"any",0,0,1,1],["LIC ADO",3,"any",0,21,30,"any",0,0,1,1],
+["NABARD Grade A",3,"any",0,21,30,"any",0,0,1,1],["SEBI Grade A",3,"any",0,21,30,"any",0,0,1,1],
+["UPSC Civil Services (IAS/IPS)",3,"any",0,21,32,"any",0,0,1,1],["UPSC IES / ISS",3,"science",0,21,30,"any",0,0,1,1],
+["UPSC CAPF Assistant Commandant",3,"any",0,20,25,"any",165,157,0,1],["UPPSC PCS",3,"any",0,21,40,"any",0,0,1,1],
+["BPSC (Bihar PSC)",3,"any",0,20,37,"any",0,0,1,1],["MPPSC",3,"any",0,21,40,"any",0,0,1,1],
+["WB Primary TET",2,"any",50,18,40,"any",0,0,1,1],["CTET",2,"any",50,18,60,"any",0,0,1,1],
+["UGC NET",3,"any",55,21,60,"any",0,0,1,1],["CSIR NET",3,"science",55,21,60,"any",0,0,1,1],
+["India Post GDS",1,"any",0,18,40,"any",0,0,1,1],["India Post MTS",1,"any",0,18,25,"any",0,0,1,1],
+["India Post Postman",2,"any",0,18,27,"any",0,0,1,1],["WBJEE (Engineering)",2,"science",45,17,60,"any",0,0,1,1],
+["JEE Main",2,"science",0,16,60,"any",0,0,1,1],["JEE Advanced (IIT)",2,"science",75,16,25,"any",0,0,1,1],
+["NEET UG (MBBS/BDS)",2,"science",50,17,60,"any",0,0,1,1],["NEET PG",3,"science",50,21,60,"any",0,0,1,1],
+["GATE (M.Tech)",3,"science",0,21,60,"any",0,0,1,1],["CAT (MBA)",3,"any",50,20,60,"any",0,0,1,1],
+["JENPAS UG (Nursing/Paramedical)",2,"science",45,17,35,"any",0,0,1,1],["JENPAS PG",3,"science",50,21,45,"any",0,0,1,1],
+["ANM Nursing (WB)",2,"any",40,17,35,"female",0,0,1,1],["GNM Nursing (WB)",2,"any",40,17,35,"any",0,0,1,1],
+["B.Sc Nursing (WB, JENPAS diye)",2,"science",45,17,35,"any",0,0,1,1],["AIIMS B.Sc Nursing",2,"science",55,17,25,"any",0,0,1,1],
+["Military Nursing Service (MNS)",2,"science",50,17,25,"female",0,152,1,0],["Post Basic B.Sc Nursing",3,"any",0,20,50,"any",0,0,1,1],
+["M.Sc Nursing",3,"science",55,22,50,"any",0,0,1,1],["WB ANM/GNM Entrance",2,"any",40,17,35,"any",0,0,1,1],
+["Paramedical (DMLT / Radiology / OT)",2,"science",45,17,35,"any",0,0,1,1],["Pharmacy (D.Pharm / B.Pharm, WBJEE)",2,"science",45,17,35,"any",0,0,1,1],
+["Agriculture (ICAR / WB)",2,"science",50,16,25,"any",0,0,1,1],["Veterinary (NEET diye)",2,"science",50,17,25,"any",0,0,1,1],
+["CUET UG (Central University)",2,"any",0,16,60,"any",0,0,1,1],["CUET PG",3,"any",0,20,60,"any",0,0,1,1],
+["CLAT (Law)",2,"any",45,17,60,"any",0,0,1,1],["NIFT / NID (Design)",2,"any",0,16,24,"any",0,0,1,1],
+["Hotel Management (NCHMCT)",2,"any",0,17,25,"any",0,0,1,1],["ISRO Scientist",3,"science",65,21,28,"any",0,0,1,1],
+["DRDO Scientist",3,"science",60,21,28,"any",0,0,1,1],["ONGC / PSU (GATE diye)",3,"science",60,21,30,"any",0,0,1,1]
 ];
-const FORMS={
-"JEE Main":["cholche","Session 2 form asche","2027-02-03","jeemain.nta.nic.in"],
+const FORMS={"JEE Main":["cholche","Session 2 form asche","2027-02-03","jeemain.nta.nic.in"],
 "Railway Group D":["ashbe","Form ashar kotha (tentative)","2027-02-03","rrbapply.gov.in"],
-"NEET UG (MBBS/BDS)":["ashbe","Form February te ashar kotha","","neet.nta.nic.in"]
-};
+"NEET UG (MBBS/BDS)":["ashbe","Form February te ashar kotha","","neet.nta.nic.in"]};
 const QUAL={"11 Appearing":1,"10th Pass":1,"12 Appearing":1.5,"12th Pass":2,"Graduate":3};
 const QNAME={1:"10th",2:"12th",3:"Graduate"};
 const APPEARING=new Set(["NDA","WBJEE (Engineering)","JEE Main","JEE Advanced (IIT)","NEET UG (MBBS/BDS)","JENPAS UG (Nursing/Paramedical)","ANM Nursing (WB)","GNM Nursing (WB)","WB ANM/GNM Entrance","CUET UG (Central University)","CLAT (Law)","NIFT / NID (Design)","Hotel Management (NCHMCT)","Pharmacy (D.Pharm / B.Pharm, WBJEE)","Agriculture (ICAR / WB)","Veterinary (NEET diye)","Paramedical (DMLT / Radiology / OT)","B.Sc Nursing (WB, JENPAS diye)","AIIMS B.Sc Nursing","Military Nursing Service (MNS)"]);
 const PREP=[
 [["Agniveer","NDA","CDS","AFCAT","SSC GD","Police","BSF","CISF","CRPF","ITBP","Assam Rifles","CAPF","RPF"],["Porikkha: Math, Reasoning, GK, English (MCQ)","Boi: RS Aggarwal, Lucent GK","Routine: 1 ghonta Math, 1 ghonta Reasoning, 30 min GK, 30 min English","Sharirik: Protidin dour + push-up"]],
-[["SSC","Railway","WBPSC","Clerkship","Miscellaneous","GDS","Selection Post","Post","Court","Gram Panchayat","Food","Excise"],["Porikkha: Math, Reasoning, GK, English","Boi: RS Aggarwal, Lucent GK, ager bochhorer proshno","Routine: 2 ghonta Math+Reasoning, 1 ghonta GK, 30 min English","Mock: Soptahe 3 te timer diye"]],
-[["Bank","IBPS","SBI","RRB","RBI","LIC","NABARD","SEBI"],["Porikkha: Math, Reasoning, English, GK, Computer","Boi: RS Aggarwal","Routine: Timer diye 50 Math + 50 Reasoning","English: Protidin khoborer kagoj"]],
-[["NEET","Veterinary"],["Porikkha: Physics, Chemistry, Biology","Boi: NCERT Biology line dhore","Routine: Biology 3 ghonta, Chemistry 2, Physics 2","Mock: Protidin 100 MCQ"]],
-[["JEE","WBJEE","Pharmacy","Agriculture","GATE","ISRO","DRDO","ONGC"],["Porikkha: Physics, Chemistry, Maths / nijer subject","Boi: NCERT, HC Verma, RD Sharma","Routine: Maths 2 ghonta, Physics 2, Chemistry 2","Mock: Soptahe 2 to full mock"]],
-[["JENPAS","Nursing","Paramedical","ANM","GNM","MNS","ASHA","Anganwadi"],["Porikkha: Physics, Chemistry, Biology, English, GK","Boi: Class 11-12 Science + MCQ boi","Routine: Biology beshi, protidin 100 MCQ","English/GK: 30 min kore"]],
-[["WBCS","UPSC","UPPSC","BPSC","MPPSC"],["Porikkha: History, Geography, Polity, Economy, Science","Boi: NCERT 6-12, Laxmikanth, Lucent GK","Routine: 6-8 ghonta + newspaper","Note: Chhoto note banao"]],
-[["TET","CTET","UGC NET","CSIR NET"],["Porikkha: Child Development / nijer subject, Bangla, English, Math, EVS","Boi: Class 1-5 er boi + MCQ boi","Routine: 2 subject, 50 MCQ"]],
-[["CUET","CLAT","NIFT","Hotel","CAT"],["Porikkha: Class 12 / Graduate subject + English + General Test","Boi: Class 12 boi + MCQ boi","Routine: Subject 2 ghonta, English 1, GK 30 min","Mock: Soptahe 2 to"]]
-];
+[["SSC","Railway","WBPSC","Clerkship","Miscellaneous","GDS","Selection Post","Post","Court","Gram Panchayat","Food","Excise"],["Porikkha: Math, Reasoning, GK, English","Boi: RS Aggarwal, Lucent GK","Routine: 2 ghonta Math+Reasoning, 1 ghonta GK, 30 min English","Mock: Soptahe 3 te timer diye"]],
+[["Bank","IBPS","SBI","RRB","RBI","LIC","NABARD","SEBI"],["Porikkha: Math, Reasoning, English, GK, Computer","Boi: RS Aggarwal","Routine: Timer diye 50 Math + 50 Reasoning"]],
+[["NEET","Veterinary"],["Porikkha: Physics, Chemistry, Biology","Boi: NCERT Biology","Routine: Biology 3, Chemistry 2, Physics 2 ghonta"]],
+[["JEE","WBJEE","Pharmacy","Agriculture","GATE","ISRO","DRDO","ONGC"],["Porikkha: Physics, Chemistry, Maths","Boi: NCERT, HC Verma, RD Sharma","Routine: Maths 2, Physics 2, Chemistry 2 ghonta"]],
+[["JENPAS","Nursing","Paramedical","ANM","GNM","MNS","ASHA","Anganwadi"],["Porikkha: Physics, Chemistry, Biology, English, GK","Boi: Class 11-12 Science + MCQ","Routine: Biology beshi, protidin 100 MCQ"]],
+[["WBCS","UPSC","UPPSC","BPSC","MPPSC"],["Porikkha: History, Geography, Polity, Economy","Boi: NCERT, Laxmikanth, Lucent GK","Routine: 6-8 ghonta + newspaper"]],
+[["TET","CTET","UGC NET","CSIR NET"],["Porikkha: Child Development / nijer subject","Boi: Class 1-5 er boi + MCQ"]],
+[["CUET","CLAT","NIFT","Hotel","CAT"],["Porikkha: Subject + English + General Test","Routine: Subject 2, English 1 ghonta"]]];
 const STAGES=[
-[["Agniveer","SSC GD","Police","BSF","CISF","CRPF","ITBP","Assam Rifles","RPF","Excise"],["1. Likhit porikkha (MCQ)","2. Sharirik porikkha (dour, uchhota, ojon)","3. Medical","4. Merit list"]],
+[["Agniveer","SSC GD","Police","BSF","CISF","CRPF","ITBP","Assam Rifles","RPF","Excise"],["1. Likhit porikkha (MCQ)","2. Sharirik porikkha","3. Medical","4. Merit list"]],
 [["NDA","CDS","AFCAT","CAPF"],["1. Likhit porikkha","2. SSB / Interview","3. Medical","4. Merit list"]],
-[["Bank","IBPS","SBI","RRB","RBI","LIC","NABARD","SEBI"],["1. Prelims","2. Mains","3. Interview (kuchu pode)","4. Document jachai"]],
-[["NEET","JEE","WBJEE","JENPAS","CUET","CLAT","NIFT","Hotel","Agriculture","Veterinary","Pharmacy","Nursing","Paramedical","ANM","GNM","MNS","GATE","CAT"],["1. Entrance porikkha (MCQ)","2. Rank / Merit list","3. Counselling","4. College e vorti"]],
-[["WBCS","UPSC","UPPSC","BPSC","MPPSC"],["1. Prelims","2. Mains (lekha porikkha)","3. Interview","4. Merit list"]],
-[["TET","CTET","UGC NET","CSIR NET"],["1. Likhit porikkha (MCQ)","2. Merit list","3. Interview / Document jachai"]]
-];
-function prep(naam){
- for(const [words,lines] of PREP) if(words.some(w=>naam.includes(w))) return lines;
- return ["Syllabus official website theke download kore poro","Ager bochhorer proshno solve koro"];
-}
-function stages(naam){
- for(const [words,lines] of STAGES) if(words.some(w=>naam.includes(w))) return lines;
- return ["1. Likhit porikkha","2. Merit list","3. Document jachai","4. Medical"];
-}
-function formOf(naam){
- return FORMS[naam]||["opekkha","Notification er opekkha","","Latest Update botam e dekho"];
-}
-function updateBtn(naam){
- return `<a href="https://www.google.com/search?q=${encodeURIComponent(naam+" form fill up last date latest update")}" target="_blank" style="display:block;text-align:center;background:#ff5252;color:#fff;text-decoration:none;padding:10px;font-weight:bold;border-radius:8px;margin-top:10px">🔴 Latest Update Dekho</a>`;
-}
-function pdfBtn(naam){
- return `<a href="https://www.google.com/search?q=${encodeURIComponent(naam+" previous year question paper pdf")}" target="_blank" style="display:block;text-align:center;background:#7c4dff;color:#fff;text-decoration:none;padding:10px;font-weight:bold;border-radius:8px;margin-top:10px">📄 Previous Year Question PDF</a>`;
-}
+[["Bank","IBPS","SBI","RRB","RBI","LIC","NABARD","SEBI"],["1. Prelims","2. Mains","3. Interview","4. Document jachai"]],
+[["NEET","JEE","WBJEE","JENPAS","CUET","CLAT","NIFT","Hotel","Agriculture","Veterinary","Pharmacy","Nursing","Paramedical","ANM","GNM","MNS","GATE","CAT"],["1. Entrance porikkha","2. Rank list","3. Counselling","4. College e vorti"]],
+[["WBCS","UPSC","UPPSC","BPSC","MPPSC"],["1. Prelims","2. Mains","3. Interview","4. Merit list"]],
+[["TET","CTET","UGC NET","CSIR NET"],["1. Likhit porikkha","2. Merit list","3. Document jachai"]]];
+function prep(n){for(const[w,l]of PREP)if(w.some(x=>n.includes(x)))return l;return["Syllabus official website theke download kore poro","Ager bochhorer proshno solve koro"];}
+function stages(n){for(const[w,l]of STAGES)if(w.some(x=>n.includes(x)))return l;return["1. Likhit porikkha","2. Merit list","3. Document jachai","4. Medical"];}
+function formOf(n){return FORMS[n]||["opekkha","Notification er opekkha","","Latest Update botam e dekho"];}
+function updateBtn(n){return `<a href="https://www.google.com/search?q=${encodeURIComponent(n+" form fill up last date latest update")}" target="_blank" style="display:block;text-align:center;background:#ff5252;color:#fff;text-decoration:none;padding:10px;font-weight:bold;border-radius:8px;margin-top:10px">🔴 Latest Update Dekho</a>`;}
+function pdfBtn(n){return `<a href="https://www.google.com/search?q=${encodeURIComponent(n+" previous year question paper pdf")}" target="_blank" style="display:block;text-align:center;background:#7c4dff;color:#fff;text-decoration:none;padding:10px;font-weight:bold;border-radius:8px;margin-top:10px">📄 Previous Year Question PDF</a>`;}
 document.getElementById("examList").innerHTML=EXAMS.map(e=>`<option value="${e[0]}">`).join("");
 function searchExam(){
  const lekha=document.getElementById("searchExam").value.trim().toLowerCase();
  const e=EXAMS.find(x=>x[0].toLowerCase()===lekha)||EXAMS.find(x=>x[0].toLowerCase().includes(lekha));
- if(!lekha||!e){
-  document.getElementById("result").innerHTML="<p class='red'>Ei naam e kono porikkha pelam na. Upor theke ekta beche nao.</p>";
-  return;
- }
- const [naam,eq,es,epct,amin,amax,eg,hm,hf]=e;
- const f=formOf(naam);
- let h=`<h2 class="green">📖 ${naam}</h2><div class="card">`;
- h+=`🎓 Joggota: ${QNAME[eq]} pass${es==="science"?" (Science)":""}<br>`;
- if(epct)h+=`📊 Kom pokkhe ${epct}% nombor lagbe<br>`;
- h+=`🎂 Boyos: ${amin} theke ${amax} bochhor<br>`;
+ if(!lekha||!e){document.getElementById("result").innerHTML="<p class='red'>Ei naam e kono porikkha pelam na.</p>";return;}
+ const[naam,eq,es,epct,amin,amax,eg,hm,hf]=e;const f=formOf(naam);
+ let h=`<h2 class="green">📖 ${naam}</h2><div class="card">🎓 Joggota: ${QNAME[eq]} pass${es==="science"?" (Science)":""}<br>`;
+ if(epct)h+=`📊 Kom pokkhe ${epct}% lagbe<br>`;
+ h+=`🎂 Boyos: ${amin} theke ${amax}<br>`;
  if(eg!=="any")h+=`👤 Sudhu ${eg==="male"?"chheleder":"meyeder"} jonno<br>`;
  if(hm||hf)h+=`📏 Uchhota: chhele ${hm} cm, meye ${hf} cm<br>`;
- h+=`📝 ${f[1]}${f[2]?" | Last date: "+f[2]:""} | ${f[3]}<br>`;
- h+=`<br><b>🪜 Kon kon stage thake:</b><br>`;
- for(const s of stages(naam))h+=`${s}<br>`;
- h+=`<br><b>📚 Kivabe preparation nebe:</b><br>`;
- for(const line of prep(naam))h+=`• ${line}<br>`;
+ h+=`📝 ${f[1]}${f[2]?" | Last date: "+f[2]:""} | ${f[3]}<br><br><b>🪜 Stage:</b><br>`;
+ for(const s of stages(naam))h+=s+"<br>";
+ h+=`<br><b>📚 Preparation:</b><br>`;
+ for(const l of prep(naam))h+="• "+l+"<br>";
  h+=updateBtn(naam)+pdfBtn(naam)+"</div>";
- document.getElementById("result").innerHTML=h;
- window.scrollTo(0,document.body.scrollHeight);
+ document.getElementById("result").innerHTML=h;window.scrollTo(0,document.body.scrollHeight);
 }
 function showLatest(){
- const bhag=[["cholche","🟢 Ekhon Form Cholche"],["ashbe","🟡 Samne Ashar Kotha"],["opekkha","⚪ Notification Er Opekkha"]];
- let h="<h2 class='green'>🆕 Latest Form Gulo ("+EXAMS.length+" ta porikkha)</h2>";
- for(const [key,title] of bhag){
+ let h=`<h2 class="green">🆕 Latest Form (${EXAMS.length} ta porikkha)</h2>`;
+ for(const[key,title]of[["cholche","🟢 Ekhon Form Cholche"],["ashbe","🟡 Samne Ashar Kotha"],["opekkha","⚪ Notification Er Opekkha"]]){
   h+=`<h3>${title}</h3>`;
-  for(const e of EXAMS){const naam=e[0],f=formOf(naam);
-   if(f[0]!==key)continue;
-   h+=`<div class="card"><b class="green">📝 ${naam}</b><br>${f[1]}${f[2]?"<br>Last date: "+f[2]:""}<br><small>${f[3]}</small>${updateBtn(naam)}</div>`;}
+  for(const e of EXAMS){const f=formOf(e[0]);if(f[0]!==key)continue;
+   h+=`<div class="card"><b class="green">📝 ${e[0]}</b><br>${f[1]}${f[2]?"<br>Last date: "+f[2]:""}<br><small>${f[3]}</small>${updateBtn(e[0])}</div>`;}
  }
  document.getElementById("result").innerHTML=h+"<p>⚠ Date bodlate pare, official website e dekhe nebe.</p>";
  window.scrollTo(0,document.body.scrollHeight);
 }
 function check(){
+ const lagbe=[["age","Boyos"],["qual","Shikkhagoto joggota"],["stream","Bibhag"],["gender","Chhele / Meye"],["category","Category"],["height","Uchhota"]];
+ for(const[id,naam]of lagbe){
+  if(!document.getElementById(id).value){
+   document.getElementById("result").innerHTML=`<p class="red">⚠ Age "${naam}" ta bharo.</p>`;
+   document.getElementById(id).focus();return;
+  }
+ }
  const age=+document.getElementById("age").value;
  let qual=QUAL[document.getElementById("qual").value];
  const gradYear=document.getElementById("gradYear").value;
  if(qual===3&&(gradYear==="1st year"||gradYear==="2nd year"))qual=2;
  else if(qual===3&&(gradYear==="3rd year"||gradYear==="4th year"))qual=2.5;
- const stream=document.getElementById("stream").value.toLowerCase();
- const hasScience=stream==="science"||(qual===1&&document.getElementById("subject").checked);
- const pct10=+document.getElementById("pct10").value||0;
- const pct12=+document.getElementById("pct12").value||0;
- const pctGrad=+document.getElementById("pctGrad").value||0;
- const gender=document.getElementById("gender").value;
- const height=+document.getElementById("height").value||0;
+ const hasScience=document.getElementById("stream").value.toLowerCase()==="science"||(qual===1&&document.getElementById("subject").checked);
+ const pct10=+document.getElementById("pct10").value||0,pct12=+document.getElementById("pct12").value||0,pctGrad=+document.getElementById("pctGrad").value||0;
+ const gender=document.getElementById("gender").value,height=+document.getElementById("height").value||0;
  const power=Math.max(Math.abs(+document.getElementById("rightEye").value||0),Math.abs(+document.getElementById("leftEye").value||0));
  const relax={General:0,OBC:3,SC:5,ST:5,EWS:0}[document.getElementById("category").value];
  let ok=[],no=[];
  for(const e of EXAMS){
-  const [naam,eq,es,epct,amin,amax,eg,hm,hf,glasses,rel]=e;
-  let r=[];
+  const[naam,eq,es,epct,amin,amax,eg,hm,hf,glasses,rel]=e;let r=[];
   if(qual<eq&&!(qual===1.5&&APPEARING.has(naam))&&!(qual===2.5&&eq===3)){
-   if(qual===2&&(gradYear==="1st year"||gradYear==="2nd year")&&eq===3)
-    r.push(`Graduate er porikkha, tumi ekhon ${gradYear} e, final year e form bhorte parbe`);
-   else r.push(QNAME[eq]+" pass lagbe");
-  }
+   if(qual===2&&(gradYear==="1st year"||gradYear==="2nd year")&&eq===3)r.push(`Graduate er porikkha, tumi ${gradYear} e, final year e parbe`);
+   else r.push(QNAME[eq]+" pass lagbe");}
   if(es==="science"&&!hasScience)r.push(qual>1?"Science bibhag lagbe":"10th e Maths + Science lagbe");
-  let pct,className;
-  if(eq===1){pct=pct10;className="Class 10";}
-  else if(eq===2){pct=pct12;className="Class 12";}
-  else{pct=pctGrad;className="Graduation";}
-  if(pct<epct&&!(qual===2.5&&pct===0))r.push(`${className} e kom pokkhe ${epct}% lagbe, tomar ${pct}%`);
+  let pct,cn;if(eq===1){pct=pct10;cn="Class 10";}else if(eq===2){pct=pct12;cn="Class 12";}else{pct=pctGrad;cn="Graduation";}
+  if(pct<epct&&!(qual===2.5&&pct===0))r.push(`${cn} e ${epct}% lagbe, tomar ${pct}%`);
   const maxAge=amax+(rel?relax:0);
   if(age<amin)r.push(`Boyos kom pokkhe ${amin} lagbe`);
   if(age>maxAge)r.push(`Boyos sorbochcho ${maxAge}, tomar ${age}`);
   if(eg!=="any"&&eg!==gender)r.push(eg==="male"?"Sudhu chheleder jonno":"Sudhu meyeder jonno");
   const need=gender==="male"?hm:hf;
   if(need&&height&&height<need)r.push(`Uchhota ${need} cm lagbe, tomar ${height} cm`);
-  let limit=glasses?99:2.5;
-  if(naam==="Railway ALP")limit=2.0;
+  let limit=glasses?99:2.5;if(naam==="Railway ALP")limit=2.0;
   if(power>limit)r.push(`Chokher power ${limit} er beshi hole medical e atkabe, tomar ${power}`);
   (r.length?no:ok).push([naam,r]);
  }
  let h="";
  if(qual===2.5)h+=`<h3 class="green">🎓 Tumi ${gradYear} e porcho, final year hisebe form bhorte parbe.</h3>`;
  h+=`<h2 class="green">✅ Tumi ${ok.length}ti porikkhay ELIGIBLE</h2>`;
- for(const [naam] of ok){
-  const f=formOf(naam);
-  h+=`<div class="card"><b class="green">✔ ${naam}</b><br>🪜 Stage: ${stages(naam).join(" → ")}<br>📚 Kivabe preparation nebe:<br>`;
-  for(const line of prep(naam))h+=`• ${line}<br>`;
-  h+=`<small>📝 ${f[1]}${f[2]?" | Last date: "+f[2]:""} | ${f[3]}</small>`;
-  h+=updateBtn(naam)+pdfBtn(naam)+"</div>";
- }
+ for(const[naam]of ok){const f=formOf(naam);
+  h+=`<div class="card"><b class="green">✔ ${naam}</b><br>🪜 ${stages(naam).join(" → ")}<br>📚 Preparation:<br>`;
+  for(const l of prep(naam))h+="• "+l+"<br>";
+  h+=`<small>📝 ${f[1]}${f[2]?" | Last date: "+f[2]:""} | ${f[3]}</small>`+updateBtn(naam)+pdfBtn(naam)+"</div>";}
  h+=`<h2 class="red">❌ ${no.length}ti porikkhay ekhon parbe na</h2>`;
- for(const [naam,r] of no)h+=`<div class="card"><b class="red">✘ ${naam}</b><br><small>${r.map(x=>"Karon: "+x).join("<br>")}</small></div>`;
- h+="<p>⚠ Eta prathomik dharona. Form bhorar age official notification dekhe nebe.</p>";
- document.getElementById("result").innerHTML=h;
- window.scrollTo(0,document.body.scrollHeight);
+ for(const[naam,r]of no)h+=`<div class="card"><b class="red">✘ ${naam}</b><br><small>${r.map(x=>"Karon: "+x).join("<br>")}</small></div>`;
+ h+="<p>⚠ Eta prathomik dharona. Official notification dekhe nebe.</p>";
+ document.getElementById("result").innerHTML=h;window.scrollTo(0,document.body.scrollHeight);
 }
 </script>
 </body>
